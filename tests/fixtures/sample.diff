@@ -1,0 +1,22 @@
+diff --git a/src/auth/service.ts b/src/auth/service.ts
+--- a/src/auth/service.ts
++++ b/src/auth/service.ts
+@@ -10,6 +10,12 @@ export class AuthService {
+   async getUser(id: string) {
+     return this.repo.findById(id);
+   }
++
++  async updateUserRole(actorId: string, targetId: string, role: string) {
++    if (!actorId) throw new Error('Unauthorized');
++    // Missing admin role check for actorId
++    return this.repo.updateRole(targetId, role);
++  }
+ }
+diff --git a/src/utils/format.ts b/src/utils/format.ts
+--- a/src/utils/format.ts
++++ b/src/utils/format.ts
+@@ -1,4 +1,4 @@
+ export function formatName(name: string): string {
+-  return name.trim();
++  return name.trim().toLowerCase();
+ }
