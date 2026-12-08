@@ -1,0 +1,49 @@
+name: OpenCode AI Code Review
+description: Incremental, discussion-aware AI code review powered by OpenCode Go
+runs:
+  using: node24
+  main: dist/index.js
+
+inputs:
+  github-token:
+    description: GitHub token with contents:read and pull-requests:write permissions
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: OpenCode Go model identifier (e.g., kimi-k2.5; an optional opencode-go/ prefix is normalized automatically)
+    required: true
+  opencode-base-url:
+    description: Optional override for the OpenCode Go API base URL (default https://opencode.ai/inference/go)
+    required: false
+  opencode-api-protocol:
+    description: Optional OpenCode Go API protocol adapter (openai, anthropic, google). Defaults to openai.
+    required: false
+  review-profile:
+    description: Review profile name (default, security, architecture, or custom profile in .code-review/profiles/)
+    required: false
+  review-config:
+    description: Path to repository JSON config file (read from base branch)
+    required: false
+    default: .code-review/config.json
+  language:
+    description: Review output language (pt-BR, en, es)
+    required: false
+  comment-inline:
+    description: Publish inline PR review comments for new findings on valid diff lines
+    required: false
+  fail-on:
+    description: Minimum severity of active open findings that fails the job (critical, high, medium, low, none)
+    required: false
+  max-findings:
+    description: Maximum number of active findings reported
+    required: false
+
+outputs:
+  review-status:
+    description: Execution outcome (completed, skipped, skipped_no_changes, aborted_stale_head, failed)
+  findings-count:
+    description: Total number of new findings discovered in this run
+  open-findings-count:
+    description: Total number of active open findings after reconciliation
+  summary:
+    description: Concise review summary text
