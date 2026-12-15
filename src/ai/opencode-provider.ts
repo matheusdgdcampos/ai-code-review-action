@@ -39,6 +39,10 @@ export interface OpenCodeProviderOptions {
   maxRetries?: number;
   headers?: Record<string, string>;
   fetch?: typeof globalThis.fetch;
+  logger?: {
+    info: (msg: string) => void;
+    warning: (msg: string) => void;
+  };
 }
 
 const PROTOCOL_SUBPATHS: Record<OpenCodeApiProtocol, string> = {
@@ -75,11 +79,6 @@ export function extractJsonFromText(rawText: string): unknown {
   return JSON.parse(candidate);
 }
 
-function sanitizeSecret(message: string, apiKey: string): string {
-  if (!apiKey) return message;
-  return message.split(apiKey).join('[REDACTED]');
-}
-
 function mapUsage(usage: LanguageModelUsage | undefined): AIReviewUsage | undefined {
   if (!usage) return undefined;
   const mapped: AIReviewUsage = {
@@ -104,10 +103,11 @@ export class OpenCodeProvider implements AIProvider {
   private readonly maxRetries: number;
   private readonly headers?: Record<string, string>;
   private readonly fetchFn?: typeof globalThis.fetch;
+  private readonly logger?: { info: (msg: string) => void; warning: (msg: string) => void };
 
   constructor(options: OpenCodeProviderOptions) {
     if (!options.apiKey || options.apiKey.trim().length === 0) {
-      throw new AIAuthError('OPENCODE_API_KEY is missing or empty.');
+      throw new AIAuthError('AI provider credentials are missing or empty.');
     }
     this.apiKey = options.apiKey.trim();
     this.apiProtocol = OpenCodeApiProtocolSchema.default(DEFAULT_OPENCODE_API_PROTOCOL).parse(
@@ -117,6 +117,7 @@ export class OpenCodeProvider implements AIProvider {
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_TRANSIENT_RETRIES;
     this.headers = options.headers;
     this.fetchFn = options.fetch;
+    this.logger = options.logger;
   }
 
   async generateReview(request: AIReviewRequest): Promise<AIReviewResponse> {
@@ -151,6 +152,9 @@ export class OpenCodeProvider implements AIProvider {
         usage: firstAttempt.usage,
       };
     } catch (firstErr) {
+      this.logger?.warning(
+        'AI response failed schema validation on first attempt; retrying once with format correction.',
+      );
       const errReason = firstErr instanceof Error ? firstErr.message : 'Invalid JSON';
       const secondAttempt = await callModel([
         { role: 'user', content: request.userPrompt },
@@ -168,13 +172,9 @@ export class OpenCodeProvider implements AIProvider {
           parsed,
           usage: secondAttempt.usage,
         };
-      } catch (secondErr) {
-        const msg = secondErr instanceof Error ? secondErr.message : 'Invalid JSON';
+      } catch {
         throw new AIResponseFormatError(
-          sanitizeSecret(
-            `AI response failed schema validation after corrective retry: ${msg}`,
-            this.apiKey,
-          ),
+          'AI response failed schema validation after corrective retry.',
         );
       }
     }
@@ -244,44 +244,34 @@ export class OpenCodeProvider implements AIProvider {
     const root = RetryError.isInstance(err) ? (err.lastError ?? err.cause ?? err) : err;
 
     if (LoadAPIKeyError.isInstance(root)) {
-      throw new AIAuthError(sanitizeSecret(root.message, this.apiKey));
+      throw new AIAuthError('AI provider credentials are missing or invalid.');
     }
 
     if (APICallError.isInstance(root)) {
       const status = root.statusCode;
-      const detail = sanitizeSecret(
-        (root.responseBody || root.message || '').slice(0, 300),
-        this.apiKey,
-      );
 
       if (status === 401 || status === 403) {
         throw new AIAuthError(
-          `OpenCode authentication failed (HTTP ${status}). Check OPENCODE_API_KEY and subscription status.`,
+          `AI provider authentication failed (HTTP ${status}). Verify credentials and access permissions.`,
           status,
         );
       }
 
       if (status === 429) {
-        throw new AIRateLimitError(`OpenCode rate limit exceeded (HTTP 429): ${detail}`, 429);
+        throw new AIRateLimitError('AI provider rate limit exceeded (HTTP 429).', 429);
       }
 
       if (status === 400 || status === 404) {
-        throw new AIProviderError(`OpenCode request failed (HTTP ${status}): ${detail}`, status);
+        throw new AIProviderError(`AI provider rejected the request (HTTP ${status}).`, status);
       }
 
-      throw new AIProviderError(
-        `OpenCode API error (HTTP ${status ?? 'unknown'}): ${detail}`,
-        status,
-      );
+      throw new AIProviderError(`AI provider API error (HTTP ${status ?? 'unknown'}).`, status);
     }
 
     if (root instanceof Error && (root.name === 'AbortError' || root.name === 'TimeoutError')) {
-      throw new AIProviderError(
-        sanitizeSecret(`OpenCode request timed out: ${root.message}`, this.apiKey),
-      );
+      throw new AIProviderError('AI provider request timed out.');
     }
 
-    const msg = root instanceof Error ? root.message : String(root);
-    throw new AIProviderError(sanitizeSecret(`OpenCode request failed: ${msg}`, this.apiKey));
+    throw new AIProviderError('AI provider request failed unexpectedly.');
   }
 }
