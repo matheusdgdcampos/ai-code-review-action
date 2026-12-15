@@ -448,18 +448,18 @@ var require_tunnel = __commonJS({
             res.statusCode
           );
           socket.destroy();
-          var error40 = new Error("tunneling socket could not be established, statusCode=" + res.statusCode);
-          error40.code = "ECONNRESET";
-          options.request.emit("error", error40);
+          var error41 = new Error("tunneling socket could not be established, statusCode=" + res.statusCode);
+          error41.code = "ECONNRESET";
+          options.request.emit("error", error41);
           self.removeSocket(placeholder);
           return;
         }
         if (head.length > 0) {
           debug("got illegal response body from proxy");
           socket.destroy();
-          var error40 = new Error("got illegal response body from proxy");
-          error40.code = "ECONNRESET";
-          options.request.emit("error", error40);
+          var error41 = new Error("got illegal response body from proxy");
+          error41.code = "ECONNRESET";
+          options.request.emit("error", error41);
           self.removeSocket(placeholder);
           return;
         }
@@ -474,9 +474,9 @@ var require_tunnel = __commonJS({
           cause.message,
           cause.stack
         );
-        var error40 = new Error("tunneling socket could not be established, cause=" + cause.message);
-        error40.code = "ECONNRESET";
-        options.request.emit("error", error40);
+        var error41 = new Error("tunneling socket could not be established, cause=" + cause.message);
+        error41.code = "ECONNRESET";
+        options.request.emit("error", error41);
         self.removeSocket(placeholder);
       }
     };
@@ -1805,14 +1805,14 @@ var require_diagnostics = __commonJS({
       diagnosticsChannel.channel("undici:client:connectError").subscribe((evt) => {
         const {
           connectParams: { version: version2, protocol, port, host },
-          error: error40
+          error: error41
         } = evt;
         debuglog(
           "connection to %s using %s%s errored - %s",
           `${host}${port ? `:${port}` : ""}`,
           protocol,
           version2,
-          error40.message
+          error41.message
         );
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
@@ -1843,14 +1843,14 @@ var require_diagnostics = __commonJS({
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
           request: { method, path, origin },
-          error: error40
+          error: error41
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
           path,
-          error40.message
+          error41.message
         );
       });
       isClientSet = true;
@@ -1885,7 +1885,7 @@ var require_diagnostics = __commonJS({
         diagnosticsChannel.channel("undici:client:connectError").subscribe((evt) => {
           const {
             connectParams: { version: version2, protocol, port, host },
-            error: error40
+            error: error41
           } = evt;
           debuglog(
             "connection to %s%s using %s%s errored - %s",
@@ -1893,7 +1893,7 @@ var require_diagnostics = __commonJS({
             port ? `:${port}` : "",
             protocol,
             version2,
-            error40.message
+            error41.message
           );
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
@@ -2184,11 +2184,11 @@ var require_request = __commonJS({
       /**
        * @param {Error} error
        */
-      onUpgradeError(error40) {
+      onUpgradeError(error41) {
         assert2(!this.aborted);
         assert2(this.completed);
         if (channels.error.hasSubscribers) {
-          channels.error.publish({ request: this, error: error40 });
+          channels.error.publish({ request: this, error: error41 });
         }
       }
       /**
@@ -2219,16 +2219,16 @@ var require_request = __commonJS({
           this.onError(err);
         }
       }
-      onError(error40) {
+      onError(error41) {
         this.onFinally();
         if (channels.error.hasSubscribers) {
-          channels.error.publish({ request: this, error: error40 });
+          channels.error.publish({ request: this, error: error41 });
         }
         if (this.aborted) {
           return;
         }
         this.aborted = true;
-        return this[kHandler].onError(error40);
+        return this[kHandler].onError(error41);
       }
       onFinally() {
         if (this.errorHandler) {
@@ -5974,7 +5974,7 @@ Content-Type: ${value.type || "application/octet-stream"}\r
       }
       throwIfAborted(object3[kState]);
       const promise2 = createDeferredPromise();
-      const errorSteps = (error40) => promise2.reject(error40);
+      const errorSteps = (error41) => promise2.reject(error41);
       const successSteps = (data) => {
         try {
           promise2.resolve(convertBytesToJSValue(data));
@@ -6393,9 +6393,9 @@ var require_client_h1 = __commonJS({
         client.emit("disconnect", client[kUrl], [client], new InformationalError("upgrade"));
         try {
           request2.onUpgrade(statusCode, headers, socket, statusText);
-        } catch (error40) {
-          util2.errorRequest(client, request2, error40);
-          util2.destroy(socket, error40);
+        } catch (error41) {
+          util2.errorRequest(client, request2, error41);
+          util2.destroy(socket, error41);
         }
         client[kResume]();
       }
@@ -6797,7 +6797,7 @@ var require_client_h1 = __commonJS({
       }
       const socket = client[kSocket];
       clearIdleSocketValidation(socket);
-      const abort = (error40) => {
+      const abort = (error41) => {
         if (request2.aborted) {
           return;
         }
@@ -6807,7 +6807,7 @@ var require_client_h1 = __commonJS({
           }
           return;
         }
-        util2.errorRequest(client, request2, error40 || new RequestAbortedError());
+        util2.errorRequest(client, request2, error41 || new RequestAbortedError());
         util2.destroy(body);
         util2.destroy(socket, new InformationalError("aborted"));
       };
@@ -7389,22 +7389,22 @@ var require_client_h2 = __commonJS({
       const { hostname: hostname2, port } = client[kUrl];
       headers[HTTP2_HEADER_AUTHORITY] = host || `${hostname2}${port ? `:${port}` : ""}`;
       headers[HTTP2_HEADER_METHOD] = method;
-      const abort = (error40) => {
+      const abort = (error41) => {
         if (request2.aborted) {
           return;
         }
         if (request2.completed) {
           if (method === "CONNECT" && stream != null) {
-            util2.destroy(stream, error40 || new RequestAbortedError());
+            util2.destroy(stream, error41 || new RequestAbortedError());
           }
           return;
         }
-        error40 = error40 || new RequestAbortedError();
-        util2.errorRequest(client, request2, error40);
+        error41 = error41 || new RequestAbortedError();
+        util2.errorRequest(client, request2, error41);
         if (stream != null) {
-          util2.destroy(stream, error40);
+          util2.destroy(stream, error41);
         }
-        util2.destroy(body, error40);
+        util2.destroy(body, error41);
         client[kQueue][client[kRunningIdx]++] = null;
         client[kResume]();
       };
@@ -7425,17 +7425,17 @@ var require_client_h2 = __commonJS({
           stream.off(errorMonitor, onUpgradeError);
           request2.onUpgradeResponse(Number(headers2[HTTP2_HEADER_STATUS]), headers2, parseH2ResponseHeaders);
         };
-        const onUpgradeError = (error40) => {
+        const onUpgradeError = (error41) => {
           upgradeResponseFinished = true;
           stream.off("response", onResponse);
-          request2.onUpgradeError(error40);
+          request2.onUpgradeError(error41);
         };
         const onReady = () => {
           try {
             request2.onUpgrade(null, null, stream);
-          } catch (error40) {
+          } catch (error41) {
             stream.off("response", onResponse);
-            abort(error40);
+            abort(error41);
             return;
           }
           if (request2.aborted) {
@@ -7637,8 +7637,8 @@ var require_client_h2 = __commonJS({
         }
         request2.onRequestSent();
         client[kResume]();
-      } catch (error40) {
-        abort(error40);
+      } catch (error41) {
+        abort(error41);
       }
     }
     function writeStream(abort, socket, expectsPayload, h2stream, body, client, request2, contentLength) {
@@ -7793,8 +7793,8 @@ var require_redirect_handler = __commonJS({
       onUpgrade(statusCode, headers, socket) {
         this.handler.onUpgrade(statusCode, headers, socket);
       }
-      onError(error40) {
-        this.handler.onError(error40);
+      onError(error41) {
+        this.handler.onError(error41);
       }
       onHeaders(statusCode, headers, resume, statusText) {
         this.location = this.history.length >= this.maxRedirections || util2.isDisturbed(this.opts.body) ? null : parseLocation(statusCode, headers);
@@ -8728,7 +8728,7 @@ var require_pool = __commonJS({
         this[kOptions] = { ...util2.deepClone(options), connect, allowH2 };
         this[kOptions].interceptors = options.interceptors ? { ...options.interceptors } : void 0;
         this[kFactory] = factory2;
-        this.on("connectionError", (origin2, targets, error40) => {
+        this.on("connectionError", (origin2, targets, error41) => {
           for (const target of targets) {
             const idx = this[kClients].indexOf(target);
             if (idx !== -1) {
@@ -11159,13 +11159,13 @@ var require_mock_utils = __commonJS({
       if (mockDispatch2.data.callback) {
         mockDispatch2.data = { ...mockDispatch2.data, ...mockDispatch2.data.callback(opts) };
       }
-      const { data: { statusCode, data, headers, trailers, error: error40 }, delay: delay2, persist } = mockDispatch2;
+      const { data: { statusCode, data, headers, trailers, error: error41 }, delay: delay2, persist } = mockDispatch2;
       const { timesInvoked, times } = mockDispatch2;
       mockDispatch2.consumed = !persist && timesInvoked >= times;
       mockDispatch2.pending = timesInvoked < times;
-      if (error40 !== null) {
+      if (error41 !== null) {
         deleteMockDispatch(this[kDispatches], key);
-        handler2.onError(error40);
+        handler2.onError(error41);
         return true;
       }
       if (typeof delay2 === "number" && delay2 > 0) {
@@ -11203,19 +11203,19 @@ var require_mock_utils = __commonJS({
         if (agent.isMockActive) {
           try {
             mockDispatch.call(this, opts, handler2);
-          } catch (error40) {
-            if (error40 instanceof MockNotMatchedError) {
+          } catch (error41) {
+            if (error41 instanceof MockNotMatchedError) {
               const netConnect = agent[kGetNetConnect]();
               if (netConnect === false) {
-                throw new MockNotMatchedError(`${error40.message}: subsequent request to origin ${origin} was not allowed (net.connect disabled)`);
+                throw new MockNotMatchedError(`${error41.message}: subsequent request to origin ${origin} was not allowed (net.connect disabled)`);
               }
               if (checkNetConnect(netConnect, origin)) {
                 originalDispatch.call(this, opts, handler2);
               } else {
-                throw new MockNotMatchedError(`${error40.message}: subsequent request to origin ${origin} was not allowed (net.connect is not enabled for this origin)`);
+                throw new MockNotMatchedError(`${error41.message}: subsequent request to origin ${origin} was not allowed (net.connect is not enabled for this origin)`);
               }
             } else {
-              throw error40;
+              throw error41;
             }
           }
         } else {
@@ -11380,11 +11380,11 @@ var require_mock_interceptor = __commonJS({
       /**
        * Mock an undici request with a defined error.
        */
-      replyWithError(error40) {
-        if (typeof error40 === "undefined") {
+      replyWithError(error41) {
+        if (typeof error41 === "undefined") {
           throw new InvalidArgumentError3("error must be defined");
         }
-        const newMockDispatch = addMockDispatch(this[kDispatches], this[kDispatchKey], { error: error40 });
+        const newMockDispatch = addMockDispatch(this[kDispatches], this[kDispatchKey], { error: error41 });
         return new MockScope(newMockDispatch);
       }
       /**
@@ -13911,17 +13911,17 @@ var require_fetch = __commonJS({
         this.emit("terminated", reason);
       }
       // https://fetch.spec.whatwg.org/#fetch-controller-abort
-      abort(error40) {
+      abort(error41) {
         if (this.state !== "ongoing") {
           return;
         }
         this.state = "aborted";
-        if (!error40) {
-          error40 = new DOMException("The operation was aborted.", "AbortError");
+        if (!error41) {
+          error41 = new DOMException("The operation was aborted.", "AbortError");
         }
-        this.serializedAbortReason = error40;
-        this.connection?.destroy(error40);
-        this.emit("terminated", error40);
+        this.serializedAbortReason = error41;
+        this.connection?.destroy(error41);
+        this.emit("terminated", error41);
       }
     };
     function handleFetchDone(response) {
@@ -14017,12 +14017,12 @@ var require_fetch = __commonJS({
       );
     }
     var markResourceTiming = performance.markResourceTiming;
-    function abortFetch(p, request2, responseObject, error40) {
+    function abortFetch(p, request2, responseObject, error41) {
       if (p) {
-        p.reject(error40);
+        p.reject(error41);
       }
       if (request2.body != null && isReadable(request2.body?.stream)) {
-        request2.body.stream.cancel(error40).catch((err) => {
+        request2.body.stream.cancel(error41).catch((err) => {
           if (err.code === "ERR_INVALID_STATE") {
             return;
           }
@@ -14034,7 +14034,7 @@ var require_fetch = __commonJS({
       }
       const response = responseObject[kState];
       if (response.body != null && isReadable(response.body?.stream)) {
-        response.body.stream.cancel(error40).catch((err) => {
+        response.body.stream.cancel(error41).catch((err) => {
           if (err.code === "ERR_INVALID_STATE") {
             return;
           }
@@ -14853,13 +14853,13 @@ var require_fetch = __commonJS({
               fetchParams.controller.ended = true;
               this.body.push(null);
             },
-            onError(error40) {
+            onError(error41) {
               if (this.abort) {
                 fetchParams.controller.off("terminated", this.abort);
               }
-              this.body?.destroy(error40);
-              fetchParams.controller.terminate(error40);
-              reject(error40);
+              this.body?.destroy(error41);
+              fetchParams.controller.terminate(error41);
+              reject(error41);
             },
             onUpgrade(status, rawHeaders, socket) {
               if (status !== 101) {
@@ -15322,8 +15322,8 @@ var require_util4 = __commonJS({
                   }
                   fr[kResult] = result;
                   fireAProgressEvent("load", fr);
-                } catch (error40) {
-                  fr[kError] = error40;
+                } catch (error41) {
+                  fr[kError] = error41;
                   fireAProgressEvent("error", fr);
                 }
                 if (fr[kState] !== "loading") {
@@ -15332,13 +15332,13 @@ var require_util4 = __commonJS({
               });
               break;
             }
-          } catch (error40) {
+          } catch (error41) {
             if (fr[kAborted]) {
               return;
             }
             queueMicrotask(() => {
               fr[kState] = "done";
-              fr[kError] = error40;
+              fr[kError] = error41;
               fireAProgressEvent("error", fr);
               if (fr[kState] !== "loading") {
                 fireAProgressEvent("loadend", fr);
@@ -17656,11 +17656,11 @@ var require_connection = __commonJS({
         });
       }
     }
-    function onSocketError(error40) {
+    function onSocketError(error41) {
       const { ws } = this;
       ws[kReadyState] = states.CLOSING;
       if (channels.socketError.hasSubscribers) {
-        channels.socketError.publish(error40);
+        channels.socketError.publish(error41);
       }
       this.destroy();
     }
@@ -17962,10 +17962,10 @@ var require_receiver = __commonJS({
                 this.#extensions.get("permessage-deflate").decompress(
                   body,
                   this.#info.fin,
-                  (error40, data) => {
-                    if (error40) {
-                      const code = error40 instanceof MessageSizeExceededError ? 1009 : 1007;
-                      failWebsocketConnectionWithCode(this.ws, code, error40.message);
+                  (error41, data) => {
+                    if (error41) {
+                      const code = error41 instanceof MessageSizeExceededError ? 1009 : 1007;
+                      failWebsocketConnectionWithCode(this.ws, code, error41.message);
                       return;
                     }
                     if (!this.writeFragments(data)) {
@@ -18685,9 +18685,9 @@ var require_eventsource_stream = __commonJS({
       return true;
     }
     function createMaxEventSizeExceededError() {
-      const error40 = new Error("EventSource message size exceeded");
-      error40.aborted = false;
-      return error40;
+      const error41 = new Error("EventSource message size exceeded");
+      error41.aborted = false;
+      return error41;
     }
     var EventSourceStream = class extends Transform {
       /**
@@ -18799,8 +18799,8 @@ var require_eventsource_stream = __commonJS({
             }
             try {
               this.parseLine(this.readLine(), this.event);
-            } catch (error40) {
-              callback(error40);
+            } catch (error41) {
+              callback(error41);
               return;
             }
             this.consumeCurrentByte();
@@ -18815,10 +18815,10 @@ var require_eventsource_stream = __commonJS({
         }
         callback();
       }
-      _destroy(error40, callback) {
+      _destroy(error41, callback) {
         this.chunks.length = 0;
         this.clearEvent();
-        super._destroy(error40, callback);
+        super._destroy(error41, callback);
       }
       /**
        * @param {Buffer} line
@@ -19206,8 +19206,8 @@ var require_eventsource = __commonJS({
           pipeline(
             response.body.stream,
             eventSourceStream,
-            (error40) => {
-              if (error40?.aborted === false) {
+            (error41) => {
+              if (error41?.aborted === false) {
                 this.close();
                 this.dispatchEvent(new Event("error"));
               }
@@ -20338,12 +20338,12 @@ var require_oidc_utils = __commonJS({
         return __awaiter(this, void 0, void 0, function* () {
           var _a;
           const httpclient = _OidcClient.createHttpClient();
-          const res = yield httpclient.getJson(id_token_url).catch((error40) => {
+          const res = yield httpclient.getJson(id_token_url).catch((error41) => {
             throw new Error(`Failed to get ID Token. 
  
-        Error Code : ${error40.statusCode}
+        Error Code : ${error41.statusCode}
  
-        Error Message: ${error40.message}`);
+        Error Message: ${error41.message}`);
           });
           const id_token = (_a = res.result) === null || _a === void 0 ? void 0 : _a.value;
           if (!id_token) {
@@ -20364,8 +20364,8 @@ var require_oidc_utils = __commonJS({
             const id_token = yield _OidcClient.getCall(id_token_url);
             (0, core_1.setSecret)(id_token);
             return id_token;
-          } catch (error40) {
-            throw new Error(`Error message: ${error40.message}`);
+          } catch (error41) {
+            throw new Error(`Error message: ${error41.message}`);
           }
         });
       }
@@ -21548,7 +21548,7 @@ var require_toolrunner = __commonJS({
               this._debug(`STDIO streams have closed for tool '${this.toolPath}'`);
               state.CheckComplete();
             });
-            state.on("done", (error40, exitCode) => {
+            state.on("done", (error41, exitCode) => {
               if (stdbuffer.length > 0) {
                 this.emit("stdline", stdbuffer);
               }
@@ -21556,8 +21556,8 @@ var require_toolrunner = __commonJS({
                 this.emit("errline", errbuffer);
               }
               cp.removeAllListeners();
-              if (error40) {
-                reject(error40);
+              if (error41) {
+                reject(error41);
               } else {
                 resolve2(exitCode);
               }
@@ -21651,14 +21651,14 @@ var require_toolrunner = __commonJS({
         this.emit("debug", message);
       }
       _setResult() {
-        let error40;
+        let error41;
         if (this.processExited) {
           if (this.processError) {
-            error40 = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
+            error41 = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
           } else if (this.processExitCode !== 0 && !this.options.ignoreReturnCode) {
-            error40 = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
+            error41 = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
           } else if (this.processStderr && this.options.failOnStdErr) {
-            error40 = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
+            error41 = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
           }
         }
         if (this.timeout) {
@@ -21666,7 +21666,7 @@ var require_toolrunner = __commonJS({
           this.timeout = null;
         }
         this.done = true;
-        this.emit("done", error40, this.processExitCode);
+        this.emit("done", error41, this.processExitCode);
       }
       static HandleTimeout(state) {
         if (state.done) {
@@ -22012,7 +22012,7 @@ var require_core = __commonJS({
     exports.setFailed = setFailed2;
     exports.isDebug = isDebug;
     exports.debug = debug;
-    exports.error = error40;
+    exports.error = error41;
     exports.warning = warning2;
     exports.notice = notice;
     exports.info = info2;
@@ -22095,7 +22095,7 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
     }
     function setFailed2(message) {
       process.exitCode = ExitCode.Failure;
-      error40(message);
+      error41(message);
     }
     function isDebug() {
       return process.env["RUNNER_DEBUG"] === "1";
@@ -22103,7 +22103,7 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
     function debug(message) {
       (0, command_1.issueCommand)("debug", {}, message);
     }
-    function error40(message, properties = {}) {
+    function error41(message, properties = {}) {
       (0, command_1.issueCommand)("error", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
     }
     function warning2(message, properties = {}) {
@@ -22400,8 +22400,8 @@ function addHook(state, kind, name6, hook2) {
   }
   if (kind === "error") {
     hook2 = (method, options) => {
-      return Promise.resolve().then(method.bind(null, options)).catch((error40) => {
-        return orig(error40, options);
+      return Promise.resolve().then(method.bind(null, options)).catch((error41) => {
+        return orig(error41, options);
       });
     };
   }
@@ -23210,8 +23210,8 @@ var init_json_with_bigint = __esm({
           "$1$2$3"
         );
         return processedJSON.replace(noiseStringify, "$1$2$3");
-      } catch (error40) {
-        if (error40 instanceof RangeError) {
+      } catch (error41) {
+        if (error41 instanceof RangeError) {
           const convertedJSON = stringifyIteratively(value, replacer, space);
           if (convertedJSON === void 0) return void 0;
           const supportsRawJSON = "rawJSON" in JSON;
@@ -23219,7 +23219,7 @@ var init_json_with_bigint = __esm({
           const processedJSON = convertedJSON.replace(bigIntsStringify, "$1$2$3");
           return processedJSON.replace(noiseStringify, "$1$2$3");
         }
-        throw error40;
+        throw error41;
       }
     };
     featureCache = /* @__PURE__ */ new Map();
@@ -23318,13 +23318,13 @@ var init_json_with_bigint = __esm({
             reviver
           );
         });
-      } catch (error40) {
-        if (error40 instanceof RangeError) {
+      } catch (error41) {
+        if (error41 instanceof RangeError) {
           const serializedData = serializeBigInts(text2);
           const parsed = originalParse(serializedData);
           return applyReviverIteratively(parsed, reviver);
         }
-        throw error40;
+        throw error41;
       }
     };
   }
@@ -23411,26 +23411,26 @@ async function fetchWrapper(requestOptions) {
       // See https://fetch.spec.whatwg.org/#dom-requestinit-duplex.
       ...requestOptions.body && { duplex: "half" }
     });
-  } catch (error40) {
+  } catch (error41) {
     let message = "Unknown Error";
-    if (error40 instanceof Error) {
-      if (error40.name === "AbortError") {
-        error40.status = 500;
-        throw error40;
+    if (error41 instanceof Error) {
+      if (error41.name === "AbortError") {
+        error41.status = 500;
+        throw error41;
       }
-      message = error40.message;
-      if (error40.name === "TypeError" && "cause" in error40) {
-        if (error40.cause instanceof Error) {
-          message = error40.cause.message;
-        } else if (typeof error40.cause === "string") {
-          message = error40.cause;
+      message = error41.message;
+      if (error41.name === "TypeError" && "cause" in error41) {
+        if (error41.cause instanceof Error) {
+          message = error41.cause.message;
+        } else if (typeof error41.cause === "string") {
+          message = error41.cause;
         }
       }
     }
     const requestError = new RequestError(message, 500, {
       request: requestOptions
     });
-    requestError.cause = error40;
+    requestError.cause = error41;
     throw requestError;
   }
   const status = fetchResponse.status;
@@ -26414,8 +26414,8 @@ function iterator(octokit, route, parameters) {
             }
           }
           return { value: normalizedResponse };
-        } catch (error40) {
-          if (error40.status !== 409) throw error40;
+        } catch (error41) {
+          if (error41.status !== 409) throw error41;
           url3 = "";
           return {
             value: {
@@ -27098,7 +27098,7 @@ var require_auth_config = __commonJS({
           return null;
         }
         return JSON.parse(content);
-      } catch (error40) {
+      } catch (error41) {
         return null;
       }
     }
@@ -27344,12 +27344,12 @@ var require_token_util = __commonJS({
         }
         (0, import_auth_config.writeAuthConfig)(updatedConfig);
         return updatedConfig.token;
-      } catch (error40) {
+      } catch (error41) {
         (0, import_auth_config.writeAuthConfig)({});
-        if (error40 instanceof import_auth_errors.AccessTokenMissingError || error40 instanceof import_auth_errors.RefreshAccessTokenFailedError) {
-          throw error40;
+        if (error41 instanceof import_auth_errors.AccessTokenMissingError || error41 instanceof import_auth_errors.RefreshAccessTokenFailedError) {
+          throw error41;
         }
-        throw new import_auth_errors.RefreshAccessTokenFailedError(error40);
+        throw new import_auth_errors.RefreshAccessTokenFailedError(error41);
       }
     }
     async function getVercelOidcToken3(authToken, projectId, teamId) {
@@ -27547,8 +27547,8 @@ var require_get_vercel_oidc_token = __commonJS({
       let err;
       try {
         token = getVercelOidcTokenSync2();
-      } catch (error40) {
-        err = error40;
+      } catch (error41) {
+        err = error41;
       }
       try {
         const [{ getTokenPayload, isExpired }, { refreshToken }] = await Promise.all([
@@ -27559,16 +27559,16 @@ var require_get_vercel_oidc_token = __commonJS({
           await refreshToken(options);
           token = getVercelOidcTokenSync2();
         }
-      } catch (error40) {
+      } catch (error41) {
         let message = err instanceof Error ? err.message : "";
-        if (error40 instanceof Error) {
+        if (error41 instanceof Error) {
           message = `${message}
-${error40.message}`;
+${error41.message}`;
         }
         if (message) {
           throw new import_token_error.VercelOidcTokenError(message);
         }
-        throw error40;
+        throw error41;
       }
       return token;
     }
@@ -29428,12 +29428,12 @@ var AISDKError = class AISDKError2 extends Error {
   * @param {unknown} error - The error to check.
   * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
   */
-  static isInstance(error40) {
-    return AISDKError2.hasMarker(error40, marker$18);
+  static isInstance(error41) {
+    return AISDKError2.hasMarker(error41, marker$18);
   }
-  static hasMarker(error40, marker6) {
+  static hasMarker(error41, marker6) {
     const markerSymbol = Symbol.for(marker6);
-    return error40 != null && typeof error40 === "object" && markerSymbol in error40 && typeof error40[markerSymbol] === "boolean" && error40[markerSymbol] === true;
+    return error41 != null && typeof error41 === "object" && markerSymbol in error41 && typeof error41[markerSymbol] === "boolean" && error41[markerSymbol] === true;
   }
 };
 var name$17 = "AI_DecisionUnsupportedQuestionTypeError";
@@ -29451,8 +29451,8 @@ var DecisionUnsupportedQuestionTypeError = class extends AISDKError {
     this.provider = provider;
     this.modelId = modelId;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$17);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$17);
   }
 };
 var name$16 = "AI_APICallError";
@@ -29474,8 +29474,8 @@ var APICallError = class extends AISDKError {
     this.isRetryable = isRetryable;
     this.data = data;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$16);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$16);
   }
 };
 var name$15 = "AI_EmptyResponseBodyError";
@@ -29489,8 +29489,8 @@ var EmptyResponseBodyError = class extends AISDKError {
     });
     this[symbol$15] = true;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$15);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$15);
   }
 };
 var name$14 = "AI_DecisionRefusalError";
@@ -29514,15 +29514,15 @@ var ExtractionUnsupportedFieldTypeError = class extends AISDKError {
     this.provider = provider;
     this.modelId = modelId;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$12);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$12);
   }
 };
-function getErrorMessage(error40) {
-  if (error40 == null) return "unknown error";
-  if (typeof error40 === "string") return error40;
-  if (error40 instanceof Error) return error40.toString();
-  return JSON.stringify(error40);
+function getErrorMessage(error41) {
+  if (error41 == null) return "unknown error";
+  if (typeof error41 === "string") return error41;
+  if (error41 instanceof Error) return error41.toString();
+  return JSON.stringify(error41);
 }
 var name$11 = "AI_InvalidArgumentError";
 var marker$11 = `vercel.ai.error.${name$11}`;
@@ -29537,8 +29537,8 @@ var InvalidArgumentError = class extends AISDKError {
     this[symbol$11] = true;
     this.argument = argument;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$11);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$11);
   }
 };
 var name$10 = "AI_InvalidPromptError";
@@ -29554,8 +29554,8 @@ var InvalidPromptError = class extends AISDKError {
     this[symbol$10] = true;
     this.prompt = prompt;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$10);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$10);
   }
 };
 var name$9 = "AI_InvalidResponseDataError";
@@ -29570,8 +29570,8 @@ var InvalidResponseDataError = class extends AISDKError {
     this[symbol$9] = true;
     this.data = data;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$9);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$9);
   }
 };
 var name$8 = "AI_JSONParseError";
@@ -29588,8 +29588,8 @@ Error message: ${getErrorMessage(cause)}`,
     this[symbol$8] = true;
     this.text = text2;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$8);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$8);
   }
 };
 var name$7 = "AI_LoadAPIKeyError";
@@ -29603,8 +29603,8 @@ var LoadAPIKeyError = class extends AISDKError {
     });
     this[symbol$7] = true;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$7);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$7);
   }
 };
 var name$6 = "AI_LoadSettingError";
@@ -29626,8 +29626,8 @@ var NoSuchModelError = class extends AISDKError {
     this.modelId = modelId;
     this.modelType = modelType;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$4);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$4);
   }
 };
 var name$3 = "AI_NoSuchProviderReferenceError";
@@ -29643,8 +29643,8 @@ var NoSuchProviderReferenceError = class extends AISDKError {
     this.provider = provider;
     this.reference = reference;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$3);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$3);
   }
 };
 var name$2 = "AI_TooManyEmbeddingValuesForCallError";
@@ -29662,8 +29662,8 @@ var TooManyEmbeddingValuesForCallError = class extends AISDKError {
     this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
     this.values = options.values;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$2);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$2);
   }
 };
 var name$1 = "AI_TypeValidationError";
@@ -29691,8 +29691,8 @@ Error message: ${getErrorMessage(cause)}`,
     this.value = value;
     this.context = context2;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$1);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$1);
   }
   /**
   * Wraps an error into a TypeValidationError.
@@ -29726,8 +29726,8 @@ var UnsupportedFunctionalityError = class extends AISDKError {
     this[symbol] = true;
     this.functionality = functionality;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker);
   }
 };
 
@@ -30793,10 +30793,10 @@ var initializer = (inst, def) => {
 };
 var $ZodError = $constructor("$ZodError", initializer);
 var $ZodRealError = $constructor("$ZodError", initializer, { Parent: Error });
-function flattenError(error40, mapper = (issue2) => issue2.message) {
+function flattenError(error41, mapper = (issue2) => issue2.message) {
   const fieldErrors = {};
   const formErrors = [];
-  for (const sub of error40.issues) {
+  for (const sub of error41.issues) {
     if (sub.path.length > 0) {
       fieldErrors[sub.path[0]] = fieldErrors[sub.path[0]] || [];
       fieldErrors[sub.path[0]].push(mapper(sub));
@@ -30806,13 +30806,13 @@ function flattenError(error40, mapper = (issue2) => issue2.message) {
   }
   return { formErrors, fieldErrors };
 }
-function formatError(error40, _mapper) {
+function formatError(error41, _mapper) {
   const mapper = _mapper || function(issue2) {
     return issue2.message;
   };
   const fieldErrors = { _errors: [] };
-  const processError = (error41) => {
-    for (const issue2 of error41.issues) {
+  const processError = (error42) => {
+    for (const issue2 of error42.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
         issue2.errors.map((issues) => processError({ issues }));
       } else if (issue2.code === "invalid_key") {
@@ -30839,17 +30839,17 @@ function formatError(error40, _mapper) {
       }
     }
   };
-  processError(error40);
+  processError(error41);
   return fieldErrors;
 }
-function treeifyError(error40, _mapper) {
+function treeifyError(error41, _mapper) {
   const mapper = _mapper || function(issue2) {
     return issue2.message;
   };
   const result = { errors: [] };
-  const processError = (error41, path = []) => {
+  const processError = (error42, path = []) => {
     var _a, _b;
-    for (const issue2 of error41.issues) {
+    for (const issue2 of error42.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
         issue2.errors.map((issues) => processError({ issues }, issue2.path));
       } else if (issue2.code === "invalid_key") {
@@ -30884,7 +30884,7 @@ function treeifyError(error40, _mapper) {
       }
     }
   };
-  processError(error40);
+  processError(error41);
   return result;
 }
 function toDotPath(path) {
@@ -30904,9 +30904,9 @@ function toDotPath(path) {
   }
   return segs.join("");
 }
-function prettifyError(error40) {
+function prettifyError(error41) {
   const lines = [];
-  const issues = [...error40.issues].sort((a, b) => a.path.length - b.path.length);
+  const issues = [...error41.issues].sort((a, b) => a.path.length - b.path.length);
   for (const issue2 of issues) {
     lines.push(`\u2716 ${issue2.message}`);
     if (issue2.path?.length)
@@ -41056,8 +41056,8 @@ var EventSourceParserStream = class extends TransformStream {
           onEvent: (event) => {
             controller.enqueue(event);
           },
-          onError(error40) {
-            typeof onError == "function" && onError(error40), (onError === "terminate" || error40.type === "max-buffer-size-exceeded") && controller.error(error40);
+          onError(error41) {
+            typeof onError == "function" && onError(error41), (onError === "terminate" || error41.type === "max-buffer-size-exceeded") && controller.error(error41);
           },
           onRetry,
           onComment,
@@ -41162,8 +41162,8 @@ function connectToWebSocket({ url: url3, protocols, headers, webSocket, abortSig
   }
   try {
     socket = new (getWebSocketConstructor(webSocket))(url3, protocols, { headers: removeUndefinedEntries(headers ?? {}) });
-  } catch (error40) {
-    onProcessingError(error40);
+  } catch (error41) {
+    onProcessingError(error41);
     return {
       socket: void 0,
       close
@@ -41178,8 +41178,8 @@ function connectToWebSocket({ url: url3, protocols, headers, webSocket, abortSig
   socket.onopen = () => {
     try {
       onOpen?.(openedSocket);
-    } catch (error40) {
-      onProcessingError(error40);
+    } catch (error41) {
+      onProcessingError(error41);
     }
   };
   let tail = Promise.resolve();
@@ -41219,8 +41219,8 @@ function convertAsyncIteratorToReadableStream(iterator2) {
         const { value, done } = await iterator2.next();
         if (done) controller.close();
         else controller.enqueue(value);
-      } catch (error40) {
-        controller.error(error40);
+      } catch (error41) {
+        controller.error(error41);
       }
     },
     /**
@@ -41269,10 +41269,10 @@ function convertToBase64(value) {
 }
 function convertInlineFileDataToUint8Array(data) {
   if (data.type === "stream") {
-    const error40 = new UnsupportedFunctionalityError({ functionality: "streaming file upload" });
-    data.stream.cancel(error40).catch(() => {
+    const error41 = new UnsupportedFunctionalityError({ functionality: "streaming file upload" });
+    data.stream.cancel(error41).catch(() => {
     });
-    throw error40;
+    throw error41;
   }
   if (data.type === "text") return new TextEncoder().encode(data.text);
   if (data.data instanceof Uint8Array) return data.data;
@@ -41406,7 +41406,7 @@ function createToolNameMapping({ tools = [], providerToolNames }) {
 }
 var marker$22 = Symbol.for("vercel.ai.providerStreamError");
 function createProviderStreamError({ message, type, code, statusCode, isRetryable, data }) {
-  const error40 = {
+  const error41 = {
     message,
     type,
     code,
@@ -41414,11 +41414,11 @@ function createProviderStreamError({ message, type, code, statusCode, isRetryabl
     isRetryable,
     data
   };
-  Object.defineProperty(error40, marker$22, { value: true });
-  return error40;
+  Object.defineProperty(error41, marker$22, { value: true });
+  return error41;
 }
-function isProviderStreamError(error40) {
-  return typeof error40 === "object" && error40 != null && error40[marker$22] === true;
+function isProviderStreamError(error41) {
+  return typeof error41 === "object" && error41 != null && error41[marker$22] === true;
 }
 function extractResponseHeaders(response) {
   return Object.fromEntries([...response.headers]);
@@ -41429,8 +41429,8 @@ function getRuntimeEnvironmentUserAgent(globalThisAny = globalThis) {
   if (globalThisAny.EdgeRuntime) return "vercel-edge";
   return "";
 }
-function isAbortError(error40) {
-  return (error40 instanceof Error || typeof DOMException === "function" && error40 instanceof DOMException) && (error40.name === "AbortError" || error40.name === "ResponseAborted" || error40.name === "TimeoutError");
+function isAbortError(error41) {
+  return (error41 instanceof Error || typeof DOMException === "function" && error41 instanceof DOMException) && (error41.name === "AbortError" || error41.name === "ResponseAborted" || error41.name === "TimeoutError");
 }
 var FETCH_FAILED_ERROR_MESSAGES = ["fetch failed", "failed to fetch"];
 var RETRYABLE_NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
@@ -41446,9 +41446,9 @@ var RETRYABLE_NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
   "UND_ERR_BODY_TIMEOUT",
   "UND_ERR_CONNECT_TIMEOUT"
 ]);
-function findNetworkError(error40) {
+function findNetworkError(error41) {
   const visited = /* @__PURE__ */ new Set();
-  let current = error40;
+  let current = error41;
   while (current instanceof Error && !visited.has(current)) {
     visited.add(current);
     const errorWithCode = current;
@@ -41456,10 +41456,10 @@ function findNetworkError(error40) {
     current = current.cause;
   }
 }
-function handleFetchError({ error: error40, url: url3, requestBodyValues }) {
-  if (isAbortError(error40)) return error40;
-  if (error40 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES.includes(error40.message.toLowerCase())) {
-    const cause = error40.cause;
+function handleFetchError({ error: error41, url: url3, requestBodyValues }) {
+  if (isAbortError(error41)) return error41;
+  if (error41 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES.includes(error41.message.toLowerCase())) {
+    const cause = error41.cause;
     if (cause != null) return new APICallError({
       message: `Cannot connect to API: ${cause.message}`,
       cause,
@@ -41468,28 +41468,28 @@ function handleFetchError({ error: error40, url: url3, requestBodyValues }) {
       isRetryable: true
     });
   }
-  const networkError = findNetworkError(error40);
+  const networkError = findNetworkError(error41);
   if (networkError != null) {
-    if (APICallError.isInstance(error40)) return new APICallError({
-      message: error40.message,
-      cause: error40.cause,
-      url: error40.url,
-      requestBodyValues: error40.requestBodyValues,
-      statusCode: error40.statusCode,
-      responseHeaders: error40.responseHeaders,
-      responseBody: error40.responseBody,
-      data: error40.data,
+    if (APICallError.isInstance(error41)) return new APICallError({
+      message: error41.message,
+      cause: error41.cause,
+      url: error41.url,
+      requestBodyValues: error41.requestBodyValues,
+      statusCode: error41.statusCode,
+      responseHeaders: error41.responseHeaders,
+      responseBody: error41.responseBody,
+      data: error41.data,
       isRetryable: true
     });
     return new APICallError({
-      message: `Cannot connect to API: ${error40 instanceof Error ? error40.message : networkError.message}`,
-      cause: error40,
+      message: `Cannot connect to API: ${error41 instanceof Error ? error41.message : networkError.message}`,
+      cause: error41,
       url: url3,
       requestBodyValues,
       isRetryable: true
     });
   }
-  return error40;
+  return error41;
 }
 var VERSION7 = "5.0.88";
 function normalizeHeaders(headers) {
@@ -41527,11 +41527,11 @@ var deleteFromApi = async ({ url: url3, headers = {}, failedResponseHandler, suc
           url: url3,
           requestBodyValues: {}
         });
-      } catch (error40) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+      } catch (error41) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
         throw new APICallError({
           message: "Failed to process error response",
-          cause: error40,
+          cause: error41,
           statusCode: response.status,
           url: url3,
           responseHeaders,
@@ -41546,22 +41546,22 @@ var deleteFromApi = async ({ url: url3, headers = {}, failedResponseHandler, suc
         url: url3,
         requestBodyValues: {}
       });
-    } catch (error40) {
-      if (error40 instanceof Error) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+    } catch (error41) {
+      if (error41 instanceof Error) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
       }
       throw new APICallError({
         message: "Failed to process successful response",
-        cause: error40,
+        cause: error41,
         statusCode: response.status,
         url: url3,
         responseHeaders,
         requestBodyValues: {}
       });
     }
-  } catch (error40) {
+  } catch (error41) {
     throw handleFetchError({
-      error: error40,
+      error: error41,
       url: url3,
       requestBodyValues: {}
     });
@@ -41926,8 +41926,8 @@ var DownloadError = class extends AISDKError {
     this.statusCode = statusCode;
     this.statusText = statusText;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$19);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$19);
   }
 };
 function isBrowserRuntime(globalThisAny = globalThis) {
@@ -42239,11 +42239,11 @@ async function downloadBlob(url3, options) {
     });
     const contentType = response.headers.get("content-type") ?? void 0;
     return new Blob([data], contentType ? { type: contentType } : void 0);
-  } catch (error40) {
-    if (DownloadError.isInstance(error40)) throw error40;
+  } catch (error41) {
+    if (DownloadError.isInstance(error41)) throw error41;
     throw new DownloadError({
       url: url3,
-      cause: error40
+      cause: error41
     });
   }
 }
@@ -42296,11 +42296,11 @@ var getFromApi = async ({ url: url3, headers = {}, successfulResponseHandler, fa
           url: url3,
           requestBodyValues: {}
         });
-      } catch (error40) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+      } catch (error41) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
         throw new APICallError({
           message: "Failed to process error response",
-          cause: error40,
+          cause: error41,
           statusCode: response.status,
           url: url3,
           responseHeaders,
@@ -42315,22 +42315,22 @@ var getFromApi = async ({ url: url3, headers = {}, successfulResponseHandler, fa
         url: url3,
         requestBodyValues: {}
       });
-    } catch (error40) {
-      if (error40 instanceof Error) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+    } catch (error41) {
+      if (error41 instanceof Error) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
       }
       throw new APICallError({
         message: "Failed to process successful response",
-        cause: error40,
+        cause: error41,
         statusCode: response.status,
         url: url3,
         responseHeaders,
         requestBodyValues: {}
       });
     }
-  } catch (error40) {
+  } catch (error41) {
     throw handleFetchError({
-      error: error40,
+      error: error41,
       url: url3,
       requestBodyValues: {}
     });
@@ -43550,12 +43550,12 @@ async function safeValidateTypes({ value, schema, context: context2 }) {
       }),
       rawValue: value
     };
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
       error: TypeValidationError.wrap({
         value,
-        cause: error40,
+        cause: error41,
         context: context2
       }),
       rawValue: value
@@ -43570,11 +43570,11 @@ async function parseJSON({ text: text2, schema }) {
       value,
       schema
     });
-  } catch (error40) {
-    if (JSONParseError.isInstance(error40) || TypeValidationError.isInstance(error40)) throw error40;
+  } catch (error41) {
+    if (JSONParseError.isInstance(error41) || TypeValidationError.isInstance(error41)) throw error41;
     throw new JSONParseError({
       text: text2,
-      cause: error40
+      cause: error41
     });
   }
 }
@@ -43590,12 +43590,12 @@ async function safeParseJSON({ text: text2, schema }) {
       value,
       schema
     });
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
-      error: JSONParseError.isInstance(error40) ? error40 : new JSONParseError({
+      error: JSONParseError.isInstance(error41) ? error41 : new JSONParseError({
         text: text2,
-        cause: error40
+        cause: error41
       }),
       rawValue: void 0
     };
@@ -43691,11 +43691,11 @@ var postToApi = async ({ url: url3, headers = {}, body, successfulResponseHandle
           url: url3,
           requestBodyValues: body.values
         });
-      } catch (error40) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+      } catch (error41) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
         throw new APICallError({
           message: "Failed to process error response",
-          cause: error40,
+          cause: error41,
           statusCode: response.status,
           url: url3,
           responseHeaders,
@@ -43710,22 +43710,22 @@ var postToApi = async ({ url: url3, headers = {}, body, successfulResponseHandle
         url: url3,
         requestBodyValues: body.values
       });
-    } catch (error40) {
-      if (error40 instanceof Error) {
-        if (isAbortError(error40) || APICallError.isInstance(error40)) throw error40;
+    } catch (error41) {
+      if (error41 instanceof Error) {
+        if (isAbortError(error41) || APICallError.isInstance(error41)) throw error41;
       }
       throw new APICallError({
         message: "Failed to process successful response",
-        cause: error40,
+        cause: error41,
         statusCode: response.status,
         url: url3,
         responseHeaders,
         requestBodyValues: body.values
       });
     }
-  } catch (error40) {
+  } catch (error41) {
     throw handleFetchError({
-      error: error40,
+      error: error41,
       url: url3,
       requestBodyValues: body.values
     });
@@ -43825,20 +43825,20 @@ var retryWithExponentialBackoff = ({ maxRetries = 2, initialDelayInMs = 2e3, bac
 async function retryWithExponentialBackoffInternal(f, { maxRetries, delayInMs, backoffFactor, abortSignal, shouldRetry, getDelayInMs, createRetryError }, errors = []) {
   try {
     return await f();
-  } catch (error40) {
-    if (isAbortError(error40)) throw error40;
-    if (maxRetries === 0) throw error40;
-    const errorMessage = getErrorMessage(error40);
-    const newErrors = [...errors, error40];
+  } catch (error41) {
+    if (isAbortError(error41)) throw error41;
+    if (maxRetries === 0) throw error41;
+    const errorMessage = getErrorMessage(error41);
+    const newErrors = [...errors, error41];
     const tryNumber = newErrors.length;
     if (tryNumber > maxRetries) throw createRetryError({
       message: `Failed after ${tryNumber} attempts. Last error: ${errorMessage}`,
       reason: "maxRetriesExceeded",
       errors: newErrors
     });
-    if (await shouldRetry(error40) && tryNumber <= maxRetries) {
+    if (await shouldRetry(error41) && tryNumber <= maxRetries) {
       await delay(getDelayInMs({
-        error: error40,
+        error: error41,
         exponentialBackoffDelay: delayInMs
       }), { abortSignal });
       return retryWithExponentialBackoffInternal(f, {
@@ -43851,7 +43851,7 @@ async function retryWithExponentialBackoffInternal(f, { maxRetries, delayInMs, b
         createRetryError
       }, newErrors);
     }
-    if (tryNumber === 1) throw error40;
+    if (tryNumber === 1) throw error41;
     throw createRetryError({
       message: `Failed after ${tryNumber} attempts with non-retryable error: '${errorMessage}'`,
       reason: "errorNotRetryable",
@@ -44104,16 +44104,16 @@ function wrapResponseBodyStream({ stream, url: url3, requestBodyValues, statusCo
           releaseReader();
           controller.close();
         } else controller.enqueue(value);
-      } catch (error40) {
+      } catch (error41) {
         releaseReader();
-        if (isAbortError(error40)) {
-          controller.error(error40);
+        if (isAbortError(error41)) {
+          controller.error(error41);
           return;
         }
         controller.error(handleFetchError({
           error: new APICallError({
             message: "Failed to process successful response",
-            cause: error40,
+            cause: error41,
             statusCode,
             url: url3,
             responseHeaders,
@@ -44331,7 +44331,7 @@ var createBinaryResponseHandler = () => async ({ response, url: url3, requestBod
       responseHeaders,
       value: new Uint8Array(buffer)
     };
-  } catch (error40) {
+  } catch (error41) {
     throw new APICallError({
       message: "Failed to read response as array buffer",
       url: url3,
@@ -44339,7 +44339,7 @@ var createBinaryResponseHandler = () => async ({ response, url: url3, requestBod
       statusCode: response.status,
       responseHeaders,
       responseBody: void 0,
-      cause: error40
+      cause: error41
     });
   }
 };
@@ -44396,8 +44396,8 @@ var SerializationError = class extends AISDKError {
     });
     this[symbol3] = true;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker2);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker2);
   }
 };
 function serializeModelOptions(options) {
@@ -45976,12 +45976,12 @@ async function safeValidateTypes2({ value, schema, context: context2 }) {
       }),
       rawValue: value
     };
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
       error: TypeValidationError.wrap({
         value,
-        cause: error40,
+        cause: error41,
         context: context2
       }),
       rawValue: value
@@ -46000,12 +46000,12 @@ async function safeParseJSON2({ text: text2, schema }) {
       value,
       schema
     });
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
-      error: JSONParseError.isInstance(error40) ? error40 : new JSONParseError({
+      error: JSONParseError.isInstance(error41) ? error41 : new JSONParseError({
         text: text2,
-        cause: error40
+        cause: error41
       }),
       rawValue: void 0
     };
@@ -47259,12 +47259,12 @@ async function safeValidateTypes3({ value, schema, context: context2 }) {
       }),
       rawValue: value
     };
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
       error: TypeValidationError.wrap({
         value,
-        cause: error40,
+        cause: error41,
         context: context2
       }),
       rawValue: value
@@ -47283,12 +47283,12 @@ async function safeParseJSON3({ text: text2, schema }) {
       value,
       schema
     });
-  } catch (error40) {
+  } catch (error41) {
     return {
       success: false,
-      error: JSONParseError.isInstance(error40) ? error40 : new JSONParseError({
+      error: JSONParseError.isInstance(error41) ? error41 : new JSONParseError({
         text: text2,
-        cause: error40
+        cause: error41
       }),
       rawValue: void 0
     };
@@ -47388,9 +47388,9 @@ var ExtractionLanguageModel = class ExtractionLanguageModel2 {
     abortSignal?.addEventListener("abort", abort, { once: true });
     let results;
     try {
-      results = await Promise.all(groups.map((group) => this.extractGroup(group, options, controller.signal).catch((error40) => {
-        controller.abort(error40);
-        throw error40;
+      results = await Promise.all(groups.map((group) => this.extractGroup(group, options, controller.signal).catch((error41) => {
+        controller.abort(error41);
+        throw error41;
       })));
     } finally {
       abortSignal?.removeEventListener("abort", abort);
@@ -52082,15 +52082,15 @@ function validateToolsetMember({ toolsetName, memberName, tools }) {
     message: `Received an unavailable toolset member: ${toolsetName}.${memberName}.`
   });
 }
-function createAnthropicStreamError(error40) {
-  const inferredMetadata = getAnthropicStreamErrorMetadata(error40.type);
+function createAnthropicStreamError(error41) {
+  const inferredMetadata = getAnthropicStreamErrorMetadata(error41.type);
   return createProviderStreamError({
-    message: error40.message,
-    type: error40.type,
-    code: error40.code ?? void 0,
-    statusCode: error40.statusCode ?? inferredMetadata.statusCode,
-    isRetryable: error40.isRetryable ?? inferredMetadata.isRetryable,
-    data: "data" in error40 ? error40.data : error40
+    message: error41.message,
+    type: error41.type,
+    code: error41.code ?? void 0,
+    statusCode: error41.statusCode ?? inferredMetadata.statusCode,
+    isRetryable: error41.isRetryable ?? inferredMetadata.isRetryable,
+    data: "data" in error41 ? error41.data : error41
   });
 }
 function getAnthropicStreamErrorMetadata(type) {
@@ -54119,16 +54119,16 @@ var AnthropicLanguageModel = class AnthropicLanguageModel2 {
       let result = await firstChunkReader.read();
       while (result.value?.type === "raw" || result.value?.type === "ping") result = await firstChunkReader.read();
       if (result.value?.type === "error") {
-        const error40 = result.value.error;
-        if (!isProviderStreamError(error40)) throw new Error("Expected a normalized Anthropic stream error");
+        const error41 = result.value.error;
+        if (!isProviderStreamError(error41)) throw new Error("Expected a normalized Anthropic stream error");
         throw new APICallError({
-          message: error40.message,
+          message: error41.message,
           url: url3,
           requestBodyValues: body,
-          statusCode: error40.statusCode ?? 500,
+          statusCode: error41.statusCode ?? 500,
           responseHeaders,
-          responseBody: JSON.stringify(error40.data),
-          isRetryable: error40.isRetryable ?? false
+          responseBody: JSON.stringify(error41.data),
+          isRetryable: error41.isRetryable ?? false
         });
       }
     } finally {
@@ -55863,11 +55863,11 @@ function createGoogleLiveSpeechTranslationStream({ webSocket, url: url3, headers
         });
         connection?.close(closeCode);
       };
-      const finishWithError = (error40) => {
+      const finishWithError = (error41) => {
         if (finished) return;
         finished = true;
         cleanup();
-        controller.error(error40);
+        controller.error(error41);
       };
       const finish = () => {
         if (finished) return;
@@ -56509,10 +56509,10 @@ function continueGoogleStream({ stream, getContinuationToken, continueStream }) 
           reader = (await continueStream(continuationToken)).getReader();
           controller.enqueue({ type: "continuation-start" });
           return;
-        } catch (error40) {
+        } catch (error41) {
           controller.enqueue({
             success: false,
-            error: error40,
+            error: error41,
             rawValue: void 0
           });
           controller.close();
@@ -60036,17 +60036,17 @@ var GoogleLanguageModel = class GoogleLanguageModel2 {
               unified: "error",
               raw: void 0
             };
-            const error40 = value.error;
-            const statusCode = error40.code ?? mapGoogleErrorStatusToHttpStatusCode(error40.status);
+            const error41 = value.error;
+            const statusCode = error41.code ?? mapGoogleErrorStatusToHttpStatusCode(error41.status);
             controller.enqueue({
               type: "error",
               error: createProviderStreamError({
-                message: error40.message,
-                type: error40.status,
-                code: error40.code ?? void 0,
+                message: error41.message,
+                type: error41.status,
+                code: error41.code ?? void 0,
                 statusCode,
                 isRetryable: statusCode != null && (statusCode === 408 || statusCode === 409 || statusCode === 429 || statusCode >= 500),
-                data: error40
+                data: error41
               })
             });
             return;
@@ -61027,13 +61027,13 @@ var GoogleBatch = class {
   async *iterateBatchResults(results) {
     for await (const line of results) {
       if (line.error != null) {
-        const error40 = convertGoogleRpcError(line.error, "Google batch request failed.");
+        const error41 = convertGoogleRpcError(line.error, "Google batch request failed.");
         const status = line.error.status === "CANCELLED" || String(line.error.code) === "1" ? "cancelled" : "failed";
         yield {
           type: "text",
           id: line.key,
           status,
-          error: error40
+          error: error41
         };
         continue;
       }
@@ -61220,16 +61220,16 @@ function convertGoogleBatchStatus(operation) {
   const rawStatus = operation.metadata?.state ?? void 0;
   const requestCounts = convertGoogleRequestCounts(operation.metadata?.batchStats);
   const createdAt = operation.metadata?.createTime ?? void 0;
-  const error40 = operation.error != null ? convertGoogleRpcError(operation.error, "Google batch failed.") : void 0;
+  const error41 = operation.error != null ? convertGoogleRpcError(operation.error, "Google batch failed.") : void 0;
   return {
     status: mapGoogleBatchStatus({
       rawStatus,
       done: operation.done ?? void 0,
-      hasError: error40 != null
+      hasError: error41 != null
     }),
     ...rawStatus != null ? { rawStatus } : {},
     ...requestCounts != null ? { requestCounts } : {},
-    ...error40 != null ? { error: error40 } : {},
+    ...error41 != null ? { error: error41 } : {},
     ...createdAt != null ? { createdAt } : {}
   };
 }
@@ -61263,11 +61263,11 @@ function parseCount(value) {
   const count = typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value;
   return typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : void 0;
 }
-function convertGoogleRpcError(error40, fallbackMessage) {
+function convertGoogleRpcError(error41, fallbackMessage) {
   return {
-    message: error40.message ?? fallbackMessage,
-    ...error40.status != null ? { type: error40.status } : {},
-    ...error40.code != null ? { code: String(error40.code) } : {}
+    message: error41.message ?? fallbackMessage,
+    ...error41.status != null ? { type: error41.status } : {},
+    ...error41.code != null ? { code: String(error41.code) } : {}
   };
 }
 var googleUploadUrlResponseHandler = async ({ response }) => {
@@ -64170,9 +64170,9 @@ async function pollGoogleInteractionUntilTerminal({ baseURL, interactionId, head
       };
       nextDelayMs = Math.min(nextDelayMs * 2, maxDelayMs);
     }
-  } catch (error40) {
-    if (isAbortError(error40)) await cancelOnServer();
-    throw error40;
+  } catch (error41) {
+    if (isAbortError(error41)) await cancelOnServer();
+    throw error41;
   }
 }
 function prepareGoogleInteractionsTools({ tools, toolChoice }) {
@@ -64345,14 +64345,14 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch:
           if (currentReader == null) try {
             currentReader = await openReader();
             receivedAnyEventThisAttempt = false;
-          } catch (error40) {
-            if (isAbortError(error40) || effectiveSignal.aborted) {
-              controller.error(error40);
+          } catch (error41) {
+            if (isAbortError(error41) || effectiveSignal.aborted) {
+              controller.error(error41);
               return;
             }
             attempt++;
             if (attempt >= maxRetries) {
-              controller.error(error40);
+              controller.error(error41);
               return;
             }
             await delay(retryDelayMs * attempt, { abortSignal: effectiveSignal });
@@ -64380,23 +64380,23 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch:
               if (streamEvent.event_type === "interaction.completed" || streamEvent.event_type === "error") complete = true;
             }
             controller.enqueue(value);
-          } catch (error40) {
-            if (isAbortError(error40) || effectiveSignal.aborted) {
-              controller.error(error40);
+          } catch (error41) {
+            if (isAbortError(error41) || effectiveSignal.aborted) {
+              controller.error(error41);
               return;
             }
             currentReader = void 0;
             attempt++;
             if (attempt >= maxRetries) {
-              controller.error(error40);
+              controller.error(error41);
               return;
             }
             await delay(retryDelayMs * attempt, { abortSignal: effectiveSignal });
           }
         }
         controller.close();
-      } catch (error40) {
-        controller.error(error40);
+      } catch (error41) {
+        controller.error(error41);
       } finally {
         if (abortSignal != null) abortSignal.removeEventListener("abort", upstreamAbortHandler);
         currentReader?.cancel().catch(() => {
@@ -65636,11 +65636,11 @@ function createGoogleLiveTranscriptionStream({ webSocket, url: url3, headers, se
         });
         connection?.close(closeCode);
       };
-      const finishWithError = (error40) => {
+      const finishWithError = (error41) => {
         if (finished) return;
         finished = true;
         cleanup();
-        controller.error(error40);
+        controller.error(error41);
       };
       const completeSegment = () => {
         if (segmentBuffer === "") {
@@ -68029,11 +68029,11 @@ var GatewayError = class GatewayError2 extends Error {
   * @param {unknown} error - The error to check.
   * @returns {boolean} True if the error is a Gateway Error, false otherwise.
   */
-  static isInstance(error40) {
-    return GatewayError2.hasMarker(error40);
+  static isInstance(error41) {
+    return GatewayError2.hasMarker(error41);
   }
-  static hasMarker(error40) {
-    return typeof error40 === "object" && error40 !== null && symbol$112 in error40 && error40[symbol$112] === true;
+  static hasMarker(error41) {
+    return typeof error41 === "object" && error41 !== null && symbol$112 in error41 && error41[symbol$112] === true;
   }
 };
 var name$102 = "GatewayAuthenticationError";
@@ -68051,8 +68051,8 @@ var GatewayAuthenticationError = class GatewayAuthenticationError2 extends Gatew
     this.name = name$102;
     this.type = "authentication_error";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$102 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$102 in error41;
   }
   /**
   * Creates a contextual error message when authentication fails
@@ -68104,8 +68104,8 @@ var GatewayInvalidRequestError = class extends GatewayError {
     this.name = name$92;
     this.type = "invalid_request_error";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$92 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$92 in error41;
   }
 };
 var name$82 = "GatewayRateLimitError";
@@ -68123,8 +68123,8 @@ var GatewayRateLimitError = class extends GatewayError {
     this.name = name$82;
     this.type = "rate_limit_exceeded";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$82 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$82 in error41;
   }
 };
 var name$72 = "GatewayModelNotFoundError";
@@ -68144,8 +68144,8 @@ var GatewayModelNotFoundError = class extends GatewayError {
     this.type = "model_not_found";
     this.modelId = modelId;
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$72 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$72 in error41;
   }
 };
 var name$62 = "GatewayNotFoundError";
@@ -68163,8 +68163,8 @@ var GatewayNotFoundError = class extends GatewayError {
     this.name = name$62;
     this.type = "not_found";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$62 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$62 in error41;
   }
 };
 var name$52 = "GatewayInternalServerError";
@@ -68182,8 +68182,8 @@ var GatewayInternalServerError = class extends GatewayError {
     this.name = name$52;
     this.type = "internal_server_error";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$52 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$52 in error41;
   }
 };
 var name$42 = "GatewayFailedDependencyError";
@@ -68201,8 +68201,8 @@ var GatewayFailedDependencyError = class extends GatewayError {
     this.name = name$42;
     this.type = "failed_dependency";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$42 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$42 in error41;
   }
 };
 var name$32 = "GatewayForbiddenError";
@@ -68222,8 +68222,8 @@ var GatewayForbiddenError = class extends GatewayError {
     this.type = "forbidden";
     this.ruleId = ruleId;
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$32 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$32 in error41;
   }
 };
 var name$22 = "GatewayAccessPolicyDeniedError";
@@ -68249,8 +68249,8 @@ var GatewayAccessPolicyDeniedError = class extends GatewayError {
     this.removedModels = removedModels;
     this.removedProviders = removedProviders;
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$22 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$22 in error41;
   }
 };
 var name$19 = "GatewayResponseError";
@@ -68271,8 +68271,8 @@ var GatewayResponseError = class extends GatewayError {
     this.response = response;
     this.validationError = validationError;
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol$110 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol$110 in error41;
   }
 };
 async function createGatewayErrorFromResponse({ response, statusCode, defaultMessage = "Gateway request failed", cause, authMethod, isRetryable }) {
@@ -68400,12 +68400,12 @@ var gatewayErrorResponseSchema = lazySchema(() => zodSchema(z.object({
   }),
   generationId: z.nullish(z.string())
 })));
-function extractApiCallResponse(error40) {
-  if (error40.data !== void 0) return error40.data;
-  if (error40.responseBody != null) try {
-    return secureJsonParse(error40.responseBody);
+function extractApiCallResponse(error41) {
+  if (error41.data !== void 0) return error41.data;
+  if (error41.responseBody != null) try {
+    return secureJsonParse(error41.responseBody);
   } catch {
-    return error40.responseBody;
+    return error41.responseBody;
   }
   return {};
 }
@@ -68424,8 +68424,8 @@ var GatewayTimeoutError = class GatewayTimeoutError2 extends GatewayError {
     this.name = name3;
     this.type = "timeout_error";
   }
-  static isInstance(error40) {
-    return GatewayError.hasMarker(error40) && symbol4 in error40;
+  static isInstance(error41) {
+    return GatewayError.hasMarker(error41) && symbol4 in error41;
   }
   /**
   * Creates a helpful timeout error message with troubleshooting guidance
@@ -68442,9 +68442,9 @@ var GatewayTimeoutError = class GatewayTimeoutError2 extends GatewayError {
     });
   }
 };
-function isTimeoutError(error40) {
-  if (!(error40 instanceof Error)) return false;
-  const errorCode = error40.code;
+function isTimeoutError(error41) {
+  if (!(error41 instanceof Error)) return false;
+  const errorCode = error41.code;
   if (typeof errorCode === "string") return [
     "UND_ERR_HEADERS_TIMEOUT",
     "UND_ERR_BODY_TIMEOUT",
@@ -68452,32 +68452,32 @@ function isTimeoutError(error40) {
   ].includes(errorCode);
   return false;
 }
-async function asGatewayError(error40, authMethod) {
-  if ((error40 instanceof Error || typeof DOMException === "function" && error40 instanceof DOMException) && (error40.name === "AbortError" || error40.name === "TimeoutError")) throw error40;
-  if (GatewayError.isInstance(error40)) return error40;
-  if (isTimeoutError(error40)) return GatewayTimeoutError.createTimeoutError({
-    originalMessage: error40 instanceof Error ? error40.message : "Unknown error",
-    cause: error40
+async function asGatewayError(error41, authMethod) {
+  if ((error41 instanceof Error || typeof DOMException === "function" && error41 instanceof DOMException) && (error41.name === "AbortError" || error41.name === "TimeoutError")) throw error41;
+  if (GatewayError.isInstance(error41)) return error41;
+  if (isTimeoutError(error41)) return GatewayTimeoutError.createTimeoutError({
+    originalMessage: error41 instanceof Error ? error41.message : "Unknown error",
+    cause: error41
   });
-  if (APICallError.isInstance(error40)) {
-    if (error40.cause && isTimeoutError(error40.cause)) return GatewayTimeoutError.createTimeoutError({
-      originalMessage: error40.message,
-      cause: error40
+  if (APICallError.isInstance(error41)) {
+    if (error41.cause && isTimeoutError(error41.cause)) return GatewayTimeoutError.createTimeoutError({
+      originalMessage: error41.message,
+      cause: error41
     });
     return await createGatewayErrorFromResponse({
-      response: extractApiCallResponse(error40),
-      statusCode: error40.statusCode ?? 500,
+      response: extractApiCallResponse(error41),
+      statusCode: error41.statusCode ?? 500,
       defaultMessage: "Gateway request failed",
-      cause: error40,
+      cause: error41,
       authMethod,
-      isRetryable: error40.isRetryable && (error40.statusCode == null || error40.statusCode < 400) ? true : void 0
+      isRetryable: error41.isRetryable && (error41.statusCode == null || error41.statusCode < 400) ? true : void 0
     });
   }
   return await createGatewayErrorFromResponse({
     response: {},
     statusCode: 500,
-    defaultMessage: error40 instanceof Error ? `Gateway request failed: ${error40.message}` : "Unknown Gateway error",
-    cause: error40,
+    defaultMessage: error41 instanceof Error ? `Gateway request failed: ${error41.message}` : "Unknown Gateway error",
+    cause: error41,
     authMethod
   });
 }
@@ -68522,8 +68522,8 @@ var GatewayFetchMetadata = class {
         fetch: this.config.fetch
       });
       return value;
-    } catch (error40) {
-      throw await asGatewayError(error40);
+    } catch (error41) {
+      throw await asGatewayError(error41);
     }
   }
   async getCredits() {
@@ -68545,8 +68545,8 @@ var GatewayFetchMetadata = class {
         fetch: this.config.fetch
       });
       return value;
-    } catch (error40) {
-      throw await asGatewayError(error40);
+    } catch (error41) {
+      throw await asGatewayError(error41);
     }
   }
 };
@@ -68612,8 +68612,8 @@ var GatewaySpendReport = class {
         fetch: this.config.fetch
       });
       return value;
-    } catch (error40) {
-      throw await asGatewayError(error40);
+    } catch (error41) {
+      throw await asGatewayError(error41);
     }
   }
 };
@@ -68664,8 +68664,8 @@ var GatewayGenerationInfoFetcher = class {
         fetch: this.config.fetch
       });
       return value;
-    } catch (error40) {
-      throw await asGatewayError(error40);
+    } catch (error41) {
+      throw await asGatewayError(error41);
     }
   }
 };
@@ -68807,9 +68807,9 @@ var GatewayBatch = class {
         ...convertGatewayBatchStatus(responseBody),
         warnings: responseBody.warnings ?? []
       };
-    } catch (error40) {
-      if (isAbortOrTimeoutError(error40)) throw error40;
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      if (isAbortOrTimeoutError(error41)) throw error41;
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   /**
@@ -68832,9 +68832,9 @@ var GatewayBatch = class {
         fetch: this.config.fetch
       });
       return convertGatewayBatchStatus(responseBody);
-    } catch (error40) {
-      if (isAbortOrTimeoutError(error40)) throw error40;
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      if (isAbortOrTimeoutError(error41)) throw error41;
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   /**
@@ -68860,9 +68860,9 @@ var GatewayBatch = class {
         fetch: this.config.fetch
       });
       return convertAsyncIteratorToReadableStream(convertGatewayBatchResultLines(lines));
-    } catch (error40) {
-      if (isAbortOrTimeoutError(error40)) throw error40;
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      if (isAbortOrTimeoutError(error41)) throw error41;
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   /** Requests cancellation; status and partial results remain separate reads. */
@@ -68882,9 +68882,9 @@ var GatewayBatch = class {
         fetch: this.config.fetch
       });
       return { ...responseBody.providerMetadata != null && { providerMetadata: responseBody.providerMetadata } };
-    } catch (error40) {
-      if (isAbortOrTimeoutError(error40)) throw error40;
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      if (isAbortOrTimeoutError(error41)) throw error41;
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getBatchUrl(path) {
@@ -68948,9 +68948,9 @@ function omitGatewayIdempotencyKey(providerOptions) {
   if (Object.keys(restProviderOptions).length === 0) return;
   return restProviderOptions;
 }
-function isAbortOrTimeoutError(error40) {
-  if (!(error40 instanceof Error || error40 instanceof DOMException)) return false;
-  return error40.name === "AbortError" || error40.name === "TimeoutError";
+function isAbortOrTimeoutError(error41) {
+  if (!(error41 instanceof Error || error41 instanceof DOMException)) return false;
+  return error41.name === "AbortError" || error41.name === "TimeoutError";
 }
 function convertGatewayBatchStatus(body) {
   const requestCounts = normalizeBatchRequestCounts({
@@ -69080,8 +69080,8 @@ var GatewayLanguageModel = class GatewayLanguageModel2 {
         },
         warnings: [...responseBody.warnings ?? [], ...warnings]
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   async doStream(options) {
@@ -69121,8 +69121,8 @@ var GatewayLanguageModel = class GatewayLanguageModel2 {
         request: { body: args },
         response: { headers: responseHeaders }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   /**
@@ -69210,8 +69210,8 @@ var GatewayEmbeddingModel = class GatewayEmbeddingModel2 {
         },
         warnings: responseBody.warnings ?? []
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getUrl() {
@@ -69320,8 +69320,8 @@ var GatewayImageModel = class GatewayImageModel2 {
           totalTokens: responseBody.usage.totalTokens ?? void 0
         } }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getUrl() {
@@ -69465,8 +69465,8 @@ var GatewayVideoModel = class {
           headers: responseHeaders
         }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   async handleWebhookOption({ webhook }) {
@@ -69505,8 +69505,8 @@ var GatewayVideoModel = class {
           headers: responseHeaders
         }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   async doStatus({ operation, abortSignal, headers }) {
@@ -69554,8 +69554,8 @@ var GatewayVideoModel = class {
         providerMetadata: responseBody.providerMetadata ?? void 0,
         response
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   buildRequestBody({ prompt, n, aspectRatio, resolution, duration: duration3, fps, seed, generateAudio, image, frameImages, inputReferences, providerOptions }) {
@@ -69836,8 +69836,8 @@ var GatewayDecisionModel = class {
           body: rawValue
         }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getUrl() {
@@ -69940,14 +69940,14 @@ var GatewayExtractionModel = class {
           body: rawValue
         }
       };
-    } catch (error40) {
-      const unsupportedField = await getUnsupportedField(error40);
+    } catch (error41) {
+      const unsupportedField = await getUnsupportedField(error41);
       if (unsupportedField != null) throw new ExtractionUnsupportedFieldTypeError({
         ...unsupportedField,
         provider: this.provider,
         modelId: this.modelId
       });
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getUrl() {
@@ -70026,10 +70026,10 @@ var gatewayUnsupportedFieldErrorSchema = lazySchema(() => zodSchema(z.object({ e
     fieldType: z.string()
   })
 }) })));
-async function getUnsupportedField(error40) {
-  if (!APICallError.isInstance(error40)) return void 0;
+async function getUnsupportedField(error41) {
+  if (!APICallError.isInstance(error41)) return void 0;
   const result = await safeValidateTypes({
-    value: extractApiCallResponse(error40),
+    value: extractApiCallResponse(error41),
     schema: gatewayUnsupportedFieldErrorSchema
   });
   if (!result.success) return void 0;
@@ -70082,8 +70082,8 @@ var GatewayRerankingModel = class {
         },
         warnings: responseBody.warnings ?? []
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   getUrl() {
@@ -70125,12 +70125,12 @@ var gatewayRerankingResponseSchema = lazySchema(() => zodSchema(z.object({
   warnings: z.optional(z.array(gatewayRerankingWarningSchema())),
   providerMetadata: z.optional(z.record(z.string(), z.record(z.string(), z.unknown())))
 })));
-async function errorControllerWithGatewayError(controller, error40, authMethod) {
-  controller.error(await asGatewayError(error40, authMethod).catch((error41) => error41));
+async function errorControllerWithGatewayError(controller, error41, authMethod) {
+  controller.error(await asGatewayError(error41, authMethod).catch((error42) => error42));
 }
-function getServerErrorMessage(error40) {
-  if (error40 != null && typeof error40 === "object" && "message" in error40 && typeof error40.message === "string") return error40.message;
-  return getErrorMessage(error40);
+function getServerErrorMessage(error41) {
+  if (error41 != null && typeof error41 === "object" && "message" in error41 && typeof error41.message === "string") return error41.message;
+  return getErrorMessage(error41);
 }
 var SERVER_ERROR_STATUS_CODES = {
   authentication_error: 401,
@@ -70141,16 +70141,16 @@ var SERVER_ERROR_STATUS_CODES = {
   model_not_found: 404,
   rate_limit_exceeded: 429
 };
-async function createErrorFromServerErrorPart(error40, authMethod, streamLabel = "transcription") {
-  if (typeof error40 === "object" && error40 != null && "message" in error40 && typeof error40.message === "string" && "type" in error40 && typeof error40.type === "string" && error40.type in SERVER_ERROR_STATUS_CODES) return createGatewayErrorFromResponse({
+async function createErrorFromServerErrorPart(error41, authMethod, streamLabel = "transcription") {
+  if (typeof error41 === "object" && error41 != null && "message" in error41 && typeof error41.message === "string" && "type" in error41 && typeof error41.type === "string" && error41.type in SERVER_ERROR_STATUS_CODES) return createGatewayErrorFromResponse({
     response: { error: {
-      message: error40.message,
-      type: error40.type
+      message: error41.message,
+      type: error41.type
     } },
-    statusCode: SERVER_ERROR_STATUS_CODES[error40.type],
+    statusCode: SERVER_ERROR_STATUS_CODES[error41.type],
     authMethod
   });
-  return /* @__PURE__ */ new Error(`AI Gateway ${streamLabel} stream failed: ${getServerErrorMessage(error40)}`);
+  return /* @__PURE__ */ new Error(`AI Gateway ${streamLabel} stream failed: ${getServerErrorMessage(error41)}`);
 }
 var GatewayTranscriptionModel = class {
   constructor(modelId, config2) {
@@ -70207,8 +70207,8 @@ var GatewayTranscriptionModel = class {
           body: rawValue
         }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   async doStream(options) {
@@ -70299,11 +70299,11 @@ function createGatewayTranscriptionStream({ webSocket, url: url3, protocols, hea
         } else audio.cancel().catch(() => {
         });
       };
-      const finishWithError = (error40) => {
+      const finishWithError = (error41) => {
         if (finished) return;
         finished = true;
         cleanup();
-        errorControllerWithGatewayError(controller, error40, authMethod);
+        errorControllerWithGatewayError(controller, error41, authMethod);
       };
       const sendAudio = async (socket) => {
         const reader = audio.getReader();
@@ -70464,8 +70464,8 @@ var GatewaySpeechModel = class {
           body: rawValue
         }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     }
   }
   async doStream(options) {
@@ -70554,11 +70554,11 @@ function createGatewaySpeechStream({ webSocket, url: url3, protocols, headers, s
         cancelText();
         connection?.close(closeCode);
       };
-      const finishWithError = (error40) => {
+      const finishWithError = (error41) => {
         if (finished) return;
         finished = true;
         cleanup();
-        errorControllerWithGatewayError(controller, error40, authMethod);
+        errorControllerWithGatewayError(controller, error41, authMethod);
       };
       const sendText = async (socket) => {
         const reader = text2.getReader();
@@ -71657,24 +71657,24 @@ function createGateway(options = {}) {
       const headers = createAuthHeaders(await getGatewayAuthToken(options));
       onResolved?.(headers);
       return headers;
-    } catch (error40) {
+    } catch (error41) {
       throw GatewayAuthenticationError.createContextualError({
         apiKeyProvided: false,
         oidcTokenProvided: false,
         statusCode: 401,
-        cause: error40
+        cause: error41
       });
     }
   };
   const getRealtimeAuthToken = async () => {
     try {
       return await getGatewayAuthToken(options);
-    } catch (error40) {
+    } catch (error41) {
       throw GatewayAuthenticationError.createContextualError({
         apiKeyProvided: false,
         oidcTokenProvided: false,
         statusCode: 401,
-        cause: error40
+        cause: error41
       });
     }
   };
@@ -71703,8 +71703,8 @@ function createGateway(options = {}) {
         token: value.token,
         ...value.expiresAt != null && { expiresAt: value.expiresAt }
       };
-    } catch (error40) {
-      throw await asGatewayError(error40, await parseAuthMethod(headers));
+    } catch (error41) {
+      throw await asGatewayError(error41, await parseAuthMethod(headers));
     }
   };
   const createO11yHeaders = () => {
@@ -71766,8 +71766,8 @@ function createGateway(options = {}) {
       }).getAvailableModels().then((metadata) => {
         metadataCache = metadata;
         return metadata;
-      }).catch(async (error40) => {
-        throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+      }).catch(async (error41) => {
+        throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
       });
     }
     return metadataCache ? Promise.resolve(metadataCache) : pendingMetadata;
@@ -71780,8 +71780,8 @@ function createGateway(options = {}) {
         resolvedHeaders = headers;
       }),
       fetch: options.fetch
-    }).getCredits().catch(async (error40) => {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    }).getCredits().catch(async (error41) => {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     });
   };
   const getSpendReport = async (params) => {
@@ -71792,8 +71792,8 @@ function createGateway(options = {}) {
         resolvedHeaders = headers;
       }),
       fetch: options.fetch
-    }).getSpendReport(params).catch(async (error40) => {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    }).getSpendReport(params).catch(async (error41) => {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     });
   };
   const getGenerationInfo = async (params) => {
@@ -71804,8 +71804,8 @@ function createGateway(options = {}) {
         resolvedHeaders = headers;
       }),
       fetch: options.fetch
-    }).getGenerationInfo(params).catch(async (error40) => {
-      throw await asGatewayError(error40, await parseAuthMethod(resolvedHeaders ?? {}));
+    }).getGenerationInfo(params).catch(async (error41) => {
+      throw await asGatewayError(error41, await parseAuthMethod(resolvedHeaders ?? {}));
     });
   };
   const provider = function(modelId) {
@@ -72006,8 +72006,8 @@ var InvalidArgumentError2 = class extends AISDKError {
     this.parameter = parameter;
     this.value = value;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$112);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$112);
   }
 };
 var name$103 = "AI_InvalidToolApprovalError";
@@ -72022,8 +72022,8 @@ var InvalidToolApprovalError = class extends AISDKError {
     this[symbol$103] = true;
     this.approvalId = approvalId;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$103);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$103);
   }
 };
 var name$93 = "AI_InvalidToolApprovalSignatureError";
@@ -72039,8 +72039,8 @@ var InvalidToolApprovalSignatureError = class extends AISDKError {
     this.approvalId = approvalId;
     this.toolCallId = toolCallId;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$93);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$93);
   }
 };
 var name$83 = "AI_InvalidToolInputError";
@@ -72057,8 +72057,8 @@ var InvalidToolInputError = class extends AISDKError {
     this.toolInput = toolInput;
     this.toolName = toolName;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$83);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$83);
   }
 };
 var name$73 = "AI_ToolCallNotFoundForApprovalError";
@@ -72074,8 +72074,8 @@ var ToolCallNotFoundForApprovalError = class extends AISDKError {
     this.toolCallId = toolCallId;
     this.approvalId = approvalId;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$73);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$73);
   }
 };
 var name$63 = "AI_MissingToolResultsError";
@@ -72090,8 +72090,8 @@ var MissingToolResultsError = class extends AISDKError {
     this[symbol$63] = true;
     this.toolCallIds = toolCallIds;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$63);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$63);
   }
 };
 var name$53 = "AI_NoOutputGeneratedError";
@@ -72106,8 +72106,8 @@ var NoOutputGeneratedError = class extends AISDKError {
     });
     this[symbol$53] = true;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$53);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$53);
   }
 };
 var name$43 = "AI_NoSuchToolError";
@@ -72123,8 +72123,8 @@ var NoSuchToolError = class extends AISDKError {
     this.toolName = toolName;
     this.availableTools = availableTools;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$43);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$43);
   }
 };
 var name$33 = "AI_ToolCallRepairError";
@@ -72140,8 +72140,8 @@ var ToolCallRepairError = class extends AISDKError {
     this[symbol$33] = true;
     this.originalError = originalError;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$33);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$33);
   }
 };
 var UnsupportedModelVersionError = class extends AISDKError {
@@ -72168,8 +72168,8 @@ var InvalidDataContentError = class extends AISDKError {
     this[symbol$23] = true;
     this.content = content;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$24);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$24);
   }
 };
 var name$110 = "AI_InvalidMessageRoleError";
@@ -72184,8 +72184,8 @@ var InvalidMessageRoleError = class extends AISDKError {
     this[symbol$111] = true;
     this.role = role;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$111);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$111);
   }
 };
 var name4 = "AI_RetryError";
@@ -72202,8 +72202,8 @@ var RetryError = class extends AISDKError {
     this.errors = errors;
     this.lastError = errors[errors.length - 1];
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker4);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker4);
   }
 };
 async function notify(options) {
@@ -72560,11 +72560,11 @@ var download = async ({ url: url3, maxBytes, abortSignal, fetch: fetch2 }) => {
       }),
       mediaType: response.headers.get("content-type") ?? void 0
     };
-  } catch (error40) {
-    if (DownloadError.isInstance(error40)) throw error40;
+  } catch (error41) {
+    if (DownloadError.isInstance(error41)) throw error41;
     throw new DownloadError({
       url: urlText,
-      cause: error40
+      cause: error41
     });
   }
 };
@@ -72599,11 +72599,11 @@ function convertDataContentToUint8Array(content) {
   }
   if (typeof content === "string") try {
     return convertBase64ToUint8Array(content);
-  } catch (error40) {
+  } catch (error41) {
     throw new InvalidDataContentError({
       message: "Invalid data content. Content string is not a base64-encoded media.",
       content,
-      cause: error40
+      cause: error41
     });
   }
   if (isArrayBuffer(content)) return new Uint8Array(content);
@@ -73429,8 +73429,8 @@ function mergeAbortSignals(...signals) {
   const validSignals = filterNullable(...signals).map((signal) => typeof signal === "number" ? AbortSignal.timeout(signal) : signal);
   return validSignals.length === 0 ? void 0 : validSignals.length === 1 ? validSignals[0] : AbortSignal.any(validSignals);
 }
-function getRetryDelayInMs({ error: error40, responseHeaders, exponentialBackoffDelay }) {
-  const headers = APICallError.isInstance(error40) ? error40.responseHeaders ?? responseHeaders : GatewayError.isInstance(error40) && APICallError.isInstance(error40.cause) ? error40.cause.responseHeaders ?? responseHeaders : responseHeaders;
+function getRetryDelayInMs({ error: error41, responseHeaders, exponentialBackoffDelay }) {
+  const headers = APICallError.isInstance(error41) ? error41.responseHeaders ?? responseHeaders : GatewayError.isInstance(error41) && APICallError.isInstance(error41.cause) ? error41.cause.responseHeaders ?? responseHeaders : responseHeaders;
   if (!headers) return exponentialBackoffDelay;
   const normalizedHeaders = Object.fromEntries(Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]));
   let ms;
@@ -73453,9 +73453,9 @@ var retryWithExponentialBackoffRespectingRetryHeaders = ({ maxRetries = 2, initi
   initialDelayInMs,
   backoffFactor,
   abortSignal,
-  shouldRetry: async (error40) => error40 instanceof Error && (APICallError.isInstance(error40) && error40.isRetryable === true || GatewayError.isInstance(error40) && error40.isRetryable === true) || additionalRetryableError != null && await additionalRetryableError(error40),
-  getDelayInMs: ({ error: error40, exponentialBackoffDelay }) => getRetryDelayInMs({
-    error: error40,
+  shouldRetry: async (error41) => error41 instanceof Error && (APICallError.isInstance(error41) && error41.isRetryable === true || GatewayError.isInstance(error41) && error41.isRetryable === true) || additionalRetryableError != null && await additionalRetryableError(error41),
+  getDelayInMs: ({ error: error41, exponentialBackoffDelay }) => getRetryDelayInMs({
+    error: error41,
     exponentialBackoffDelay
   }),
   createRetryError: ({ message, reason, errors }) => new RetryError({
@@ -74014,8 +74014,8 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
         }),
         refineToolInput
       });
-    } catch (error40) {
-      if (repairToolCall == null || !(NoSuchToolError.isInstance(error40) || InvalidToolInputError.isInstance(error40))) throw error40;
+    } catch (error41) {
+      if (repairToolCall == null || !(NoSuchToolError.isInstance(error41) || InvalidToolInputError.isInstance(error41))) throw error41;
       let repairedToolCall = null;
       try {
         abortSignal?.throwIfAborted();
@@ -74030,7 +74030,7 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
             instructions,
             system: instructions,
             messages,
-            error: error40,
+            error: error41,
             abortSignal
           }),
           abortSignal
@@ -74039,10 +74039,10 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
         abortSignal?.throwIfAborted();
         throw new ToolCallRepairError({
           cause: repairError,
-          originalError: error40
+          originalError: error41
         });
       }
-      if (repairedToolCall == null) throw error40;
+      if (repairedToolCall == null) throw error41;
       const parsedRepairedToolCall = await refineParsedToolCallInput({
         toolCall: await doParseToolCall({
           toolCall: repairedToolCall,
@@ -74053,7 +74053,7 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
       abortSignal?.throwIfAborted();
       return parsedRepairedToolCall;
     }
-  } catch (error40) {
+  } catch (error41) {
     abortSignal?.throwIfAborted();
     const parsedInput = await safeParseJSON({ text: toolCall.input });
     const input = parsedInput.success ? parsedInput.value : toolCall.input;
@@ -74065,7 +74065,7 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
       input,
       dynamic: true,
       invalid: true,
-      error: error40,
+      error: error41,
       title: tool2?.title,
       providerExecuted: toolCall.providerExecuted,
       providerMetadata: toolCall.providerMetadata,
@@ -74086,9 +74086,9 @@ async function waitForPromiseWithAbortSignal({ promise: promise2, abortSignal })
     Promise.resolve(promise2).then((value) => {
       cleanup();
       resolve2(value);
-    }).catch((error40) => {
+    }).catch((error41) => {
       cleanup();
-      reject(error40);
+      reject(error41);
     });
     abortSignal.addEventListener("abort", onAbort, { once: true });
     if (abortSignal.aborted) onAbort();
@@ -74251,11 +74251,11 @@ function redactTelemetryCredentials(value) {
     requestBodyValues: redactBody
   });
 }
-function redactDownloadError(error40) {
+function redactDownloadError(error41) {
   return new DownloadError({
     url: "[redacted]",
-    statusCode: error40.statusCode,
-    statusText: error40.statusText,
+    statusCode: error41.statusCode,
+    statusText: error41.statusText,
     message: "Failed to download a file."
   });
 }
@@ -74333,20 +74333,20 @@ async function runWithTracingChannelSpan(message, execute, recordResult = true) 
   const tracedExecute = () => {
     try {
       executePromise = Promise.resolve(execute());
-    } catch (error40) {
-      executePromise = Promise.reject(error40);
+    } catch (error41) {
+      executePromise = Promise.reject(error41);
     }
     executePromise = executePromise.then((result) => {
       executionResult = result;
       hasExecutionResult = true;
       return result;
-    }, (error40) => {
-      executionError = error40;
+    }, (error41) => {
+      executionError = error41;
       hasExecutionError = true;
-      throw error40;
+      throw error41;
     });
-    return recordResult ? executePromise.then(redactTelemetryCredentials, (error40) => {
-      throw redactTelemetryCredentials(error40);
+    return recordResult ? executePromise.then(redactTelemetryCredentials, (error41) => {
+      throw redactTelemetryCredentials(error41);
     }) : executePromise.then(() => void 0, () => {
       throw new Error("AI SDK operation failed");
     });
@@ -74384,11 +74384,11 @@ function openTelemetryChannelSpanContext({ message, completion, recordResult = t
     } catch {
     }
   };
-  const publishAsyncEnd = ({ result, error: error40 }) => {
+  const publishAsyncEnd = ({ result, error: error41 }) => {
     if (asyncEndPublished) return;
     asyncEndPublished = true;
-    if (error40 !== void 0) {
-      context2.error = recordResult ? redactTelemetryCredentials(error40) : /* @__PURE__ */ new Error("AI SDK operation failed");
+    if (error41 !== void 0) {
+      context2.error = recordResult ? redactTelemetryCredentials(error41) : /* @__PURE__ */ new Error("AI SDK operation failed");
       safePublish(() => tracingChannel.error.publish(context2));
     }
     if (recordResult && result !== void 0) context2.result = redactTelemetryCredentials(result);
@@ -74400,7 +74400,7 @@ function openTelemetryChannelSpanContext({ message, completion, recordResult = t
     });
   });
   safePublish(() => tracingChannel.end.publish(context2));
-  Promise.resolve(completion).then((result) => publishAsyncEnd({ result }), (error40) => publishAsyncEnd({ error: error40 }));
+  Promise.resolve(completion).then((result) => publishAsyncEnd({ result }), (error41) => publishAsyncEnd({ error: error41 }));
   return { run: (execute) => asyncResource == null ? execute() : asyncResource.runInAsyncScope(execute) };
 }
 function getGlobalTelemetryIntegrations() {
@@ -74627,13 +74627,13 @@ function createTelemetryDispatcher({ telemetry }) {
               execute: async () => {
                 try {
                   return redact(await innerExecute());
-                } catch (error40) {
-                  throw redact(error40);
+                } catch (error41) {
+                  throw redact(error41);
                 }
               }
             }));
-          } catch (error40) {
-            throw restore(error40);
+          } catch (error41) {
+            throw restore(error41);
           }
         };
       }
@@ -75149,8 +75149,8 @@ async function validateApprovedToolApprovals({ approvedToolApprovals, tools, too
           });
           if (!isDeepEqualData(structuredClone(revalidatedToolCall.input), approvedInput)) validationError = /* @__PURE__ */ new Error("Approved tool input does not match the validated schema output.");
         }
-      } catch (error40) {
-        validationError = error40;
+      } catch (error41) {
+        validationError = error41;
       }
       if (validationError != null) {
         invalid2.push({
@@ -75214,9 +75214,9 @@ async function mapWithConcurrency({ items, concurrency, abortSignal, execute }) 
       if (index >= items.length) return;
       try {
         results[index] = await execute(items[index], index);
-      } catch (error40) {
+      } catch (error41) {
         stopped = true;
-        throw error40;
+        throw error41;
       }
     }
   };
@@ -75283,8 +75283,8 @@ var ToolChoiceViolationError = class extends AISDKError {
     this.modelId = modelId;
     this.content = content;
   }
-  static isInstance(error40) {
-    return AISDKError.hasMarker(error40, marker$34);
+  static isInstance(error41) {
+    return AISDKError.hasMarker(error41, marker$34);
   }
 };
 var name$24 = "AI_UIMessageStreamError";
@@ -75359,8 +75359,8 @@ function getToolTimeoutMs(timeout, toolName) {
   if (timeout == null || typeof timeout === "number") return;
   return timeout.tools?.[`${toolName}Ms`] ?? timeout.toolMs;
 }
-function wrapGatewayError(error40) {
-  if (!GatewayAuthenticationError.isInstance(error40)) return error40;
+function wrapGatewayError(error41) {
+  if (!GatewayAuthenticationError.isInstance(error41)) return error41;
   const isProductionEnv = process?.env.NODE_ENV === "production";
   const moreInfoURL = "https://ai-sdk.dev/unauthenticated-ai-gateway";
   if (isProductionEnv) return new AISDKError({
@@ -75441,13 +75441,13 @@ async function executeToolCall({ toolCall, tools, toolsContext, callId, messages
             }
           }
         });
-      } catch (error40) {
+      } catch (error41) {
         const toolError = {
           type: "tool-error",
           toolCallId,
           toolName,
           input,
-          error: error40,
+          error: error41,
           dynamic: tool2.type === "dynamic",
           ...toolCall.providerMetadata != null ? { providerMetadata: toolCall.providerMetadata } : {},
           ...toolCall.toolMetadata != null ? { toolMetadata: toolCall.toolMetadata } : {}
@@ -75722,9 +75722,9 @@ async function generateText(options) {
   const steeringRun = startSteeringRun(options.experimental_steering);
   try {
     return await generateTextInternal(options, steeringRun);
-  } catch (error40) {
+  } catch (error41) {
     steeringRun?.end(options.abortSignal?.aborted ? "aborted" : "error");
-    throw error40;
+    throw error41;
   }
 }
 async function generateTextInternal({ model: modelArg, tools, toolChoice, instructions, system, prompt, messages, allowSystemInMessages, maxRetries: maxRetriesArg, abortSignal, timeout, headers, stopWhen = isStepCount(1), experimental_sandbox: sandbox, output, toolApproval, experimental_toolCallers, experimental_toolApprovalSecret, experimental_telemetry, telemetry = experimental_telemetry, providerOptions, activeTools, toolOrder, toolCallConcurrency, prepareStep, experimental_repairToolCall, repairToolCall = experimental_repairToolCall, experimental_refineToolInput: refineToolInput, experimental_download: download2, runtimeContext = {}, toolsContext = {}, experimental_include, include = experimental_include, _internal: { generateId: generateId2 = originalGenerateId$4, generateCallId = originalGenerateCallId$10, now: now$4 = now } = {}, onStart, experimental_onStart, onStepStart, experimental_onStepStart, onLanguageModelCallStart, experimental_onLanguageModelCallStart, onLanguageModelCallEnd, experimental_onLanguageModelCallEnd, onToolExecutionStart, onToolExecutionEnd, experimental_onToolCallStart, experimental_onToolCallFinish, onStepEnd, onStepError, onStepFinish, onWarning, onFinish, onEnd = onFinish, ...settings }, steeringRun) {
@@ -76125,12 +76125,12 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
                       }
                     };
                   });
-                } catch (error40) {
+                } catch (error41) {
                   if (interruptController?.signal.aborted === true) {
                     if (mergedAbortSignal?.aborted === true) throw mergedAbortSignal.reason;
                     throw new InterruptedStepAttempt();
                   }
-                  throw error40;
+                  throw error41;
                 } finally {
                   stopWatchingInterrupt?.();
                 }
@@ -76492,8 +76492,8 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
         output: resolvedOutput,
         stoppedBy
       });
-    } catch (error40) {
-      const wrappedError = wrapGatewayError(error40);
+    } catch (error41) {
+      const wrappedError = wrapGatewayError(error41);
       steeringRun?.end(mergedAbortSignal?.aborted ? "aborted" : "error");
       if (openStep != null) await notify({
         event: {
@@ -76504,7 +76504,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
       });
       await telemetryDispatcher.onError?.({
         callId,
-        error: error40
+        error: error41
       });
       throw wrappedError;
     }
@@ -76541,8 +76541,8 @@ var InterruptedStepAttempt = class {
 async function redoInterruptedStepAttempts({ attempt, onInterrupt }) {
   for (; ; ) try {
     return await attempt();
-  } catch (error40) {
-    if (!(error40 instanceof InterruptedStepAttempt)) throw error40;
+  } catch (error41) {
+    if (!(error41 instanceof InterruptedStepAttempt)) throw error41;
     onInterrupt();
   }
 }
@@ -77929,8 +77929,8 @@ var ZodError2 = class _ZodError extends Error {
       return issue2.message;
     };
     const fieldErrors = { _errors: [] };
-    const processError = (error40) => {
-      for (const issue2 of error40.issues) {
+    const processError = (error41) => {
+      for (const issue2 of error41.issues) {
         if (issue2.code === "invalid_union") {
           issue2.unionErrors.map(processError);
         } else if (issue2.code === "invalid_return_type") {
@@ -77993,8 +77993,8 @@ var ZodError2 = class _ZodError extends Error {
   }
 };
 ZodError2.create = (issues) => {
-  const error40 = new ZodError2(issues);
-  return error40;
+  const error41 = new ZodError2(issues);
+  return error41;
 };
 
 // node_modules/zod/v3/locales/en.js
@@ -78258,8 +78258,8 @@ var handleResult = (ctx, result) => {
       get error() {
         if (this._error)
           return this._error;
-        const error40 = new ZodError2(ctx.common.issues);
-        this._error = error40;
+        const error41 = new ZodError2(ctx.common.issues);
+        this._error = error41;
         return this._error;
       }
     };
@@ -80914,25 +80914,25 @@ var ZodFunction = class _ZodFunction extends ZodType2 {
       });
       return INVALID;
     }
-    function makeArgsIssue(args, error40) {
+    function makeArgsIssue(args, error41) {
       return makeIssue({
         data: args,
         path: ctx.path,
         errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap2(), en_default2].filter((x) => !!x),
         issueData: {
           code: ZodIssueCode2.invalid_arguments,
-          argumentsError: error40
+          argumentsError: error41
         }
       });
     }
-    function makeReturnsIssue(returns, error40) {
+    function makeReturnsIssue(returns, error41) {
       return makeIssue({
         data: returns,
         path: ctx.path,
         errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap2(), en_default2].filter((x) => !!x),
         issueData: {
           code: ZodIssueCode2.invalid_return_type,
-          returnTypeError: error40
+          returnTypeError: error41
         }
       });
     }
@@ -80941,15 +80941,15 @@ var ZodFunction = class _ZodFunction extends ZodType2 {
     if (this._def.returns instanceof ZodPromise2) {
       const me = this;
       return OK(async function(...args) {
-        const error40 = new ZodError2([]);
+        const error41 = new ZodError2([]);
         const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
-          error40.addIssue(makeArgsIssue(args, e));
-          throw error40;
+          error41.addIssue(makeArgsIssue(args, e));
+          throw error41;
         });
         const result = await Reflect.apply(fn, this, parsedArgs);
         const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-          error40.addIssue(makeReturnsIssue(result, e));
-          throw error40;
+          error41.addIssue(makeReturnsIssue(result, e));
+          throw error41;
         });
         return parsedReturns;
       });
@@ -81720,10 +81720,14 @@ var RepoConfigSchema = external_exports2.object({
     includeSuggestions: external_exports2.boolean().default(true)
   }).default({}),
   limits: external_exports2.object({
+    minFiles: external_exports2.number().int().min(1).max(200).optional(),
     maxFiles: external_exports2.number().int().min(1).max(200).default(40),
     maxDiffChars: external_exports2.number().int().min(1e3).max(5e5).default(8e4),
     contextSnippetLines: external_exports2.number().int().min(5).max(100).default(20)
-  }).default({}),
+  }).default({}).refine((limits) => limits.minFiles === void 0 || limits.minFiles <= limits.maxFiles, {
+    message: "minFiles must be less than or equal to maxFiles",
+    path: ["minFiles"]
+  }),
   exclude: external_exports2.array(external_exports2.string()).default(DEFAULT_EXCLUDES)
 });
 var OpenCodeApiProtocolSchema = external_exports2.enum(["openai", "anthropic", "google"]);
@@ -81844,10 +81848,6 @@ function extractJsonFromText(rawText) {
   const candidate = fencedMatch?.[1] ? fencedMatch[1].trim() : trimmed;
   return JSON.parse(candidate);
 }
-function sanitizeSecret(message, apiKey) {
-  if (!apiKey) return message;
-  return message.split(apiKey).join("[REDACTED]");
-}
 function mapUsage(usage) {
   if (!usage) return void 0;
   const mapped = {
@@ -81867,9 +81867,10 @@ var OpenCodeProvider = class {
   maxRetries;
   headers;
   fetchFn;
+  logger;
   constructor(options) {
     if (!options.apiKey || options.apiKey.trim().length === 0) {
-      throw new AIAuthError("OPENCODE_API_KEY is missing or empty.");
+      throw new AIAuthError("AI provider credentials are missing or empty.");
     }
     this.apiKey = options.apiKey.trim();
     this.apiProtocol = OpenCodeApiProtocolSchema.default(DEFAULT_OPENCODE_API_PROTOCOL).parse(
@@ -81879,6 +81880,7 @@ var OpenCodeProvider = class {
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_TRANSIENT_RETRIES;
     this.headers = options.headers;
     this.fetchFn = options.fetch;
+    this.logger = options.logger;
   }
   async generateReview(request2) {
     const modelId = normalizeModelId(request2.model);
@@ -81908,6 +81910,9 @@ var OpenCodeProvider = class {
         usage: firstAttempt.usage
       };
     } catch (firstErr) {
+      this.logger?.warning(
+        "AI response failed schema validation on first attempt; retrying once with format correction."
+      );
       const errReason = firstErr instanceof Error ? firstErr.message : "Invalid JSON";
       const secondAttempt = await callModel([
         { role: "user", content: request2.userPrompt },
@@ -81924,13 +81929,9 @@ var OpenCodeProvider = class {
           parsed,
           usage: secondAttempt.usage
         };
-      } catch (secondErr) {
-        const msg = secondErr instanceof Error ? secondErr.message : "Invalid JSON";
+      } catch {
         throw new AIResponseFormatError(
-          sanitizeSecret(
-            `AI response failed schema validation after corrective retry: ${msg}`,
-            this.apiKey
-          )
+          "AI response failed schema validation after corrective retry."
         );
       }
     }
@@ -81992,38 +81993,28 @@ var OpenCodeProvider = class {
     }
     const root = RetryError.isInstance(err) ? err.lastError ?? err.cause ?? err : err;
     if (LoadAPIKeyError.isInstance(root)) {
-      throw new AIAuthError(sanitizeSecret(root.message, this.apiKey));
+      throw new AIAuthError("AI provider credentials are missing or invalid.");
     }
     if (APICallError.isInstance(root)) {
       const status = root.statusCode;
-      const detail = sanitizeSecret(
-        (root.responseBody || root.message || "").slice(0, 300),
-        this.apiKey
-      );
       if (status === 401 || status === 403) {
         throw new AIAuthError(
-          `OpenCode authentication failed (HTTP ${status}). Check OPENCODE_API_KEY and subscription status.`,
+          `AI provider authentication failed (HTTP ${status}). Verify credentials and access permissions.`,
           status
         );
       }
       if (status === 429) {
-        throw new AIRateLimitError(`OpenCode rate limit exceeded (HTTP 429): ${detail}`, 429);
+        throw new AIRateLimitError("AI provider rate limit exceeded (HTTP 429).", 429);
       }
       if (status === 400 || status === 404) {
-        throw new AIProviderError(`OpenCode request failed (HTTP ${status}): ${detail}`, status);
+        throw new AIProviderError(`AI provider rejected the request (HTTP ${status}).`, status);
       }
-      throw new AIProviderError(
-        `OpenCode API error (HTTP ${status ?? "unknown"}): ${detail}`,
-        status
-      );
+      throw new AIProviderError(`AI provider API error (HTTP ${status ?? "unknown"}).`, status);
     }
     if (root instanceof Error && (root.name === "AbortError" || root.name === "TimeoutError")) {
-      throw new AIProviderError(
-        sanitizeSecret(`OpenCode request timed out: ${root.message}`, this.apiKey)
-      );
+      throw new AIProviderError("AI provider request timed out.");
     }
-    const msg = root instanceof Error ? root.message : String(root);
-    throw new AIProviderError(sanitizeSecret(`OpenCode request failed: ${msg}`, this.apiKey));
+    throw new AIProviderError("AI provider request failed unexpectedly.");
   }
 };
 
@@ -82226,6 +82217,177 @@ var OctokitGitHubClient = class {
     });
   }
 };
+
+// src/logging/safe-error.ts
+var PipelineStageError = class extends Error {
+  stage;
+  cause;
+  constructor(stage, cause) {
+    super(`Stage '${stage}' failed.`);
+    this.name = "PipelineStageError";
+    this.stage = stage;
+    this.cause = cause;
+  }
+};
+var NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
+  "ETIMEDOUT",
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "EAI_AGAIN"
+]);
+function sanitizeLogText(text2, secrets = []) {
+  let out = text2;
+  for (const secret of secrets) {
+    if (secret && secret.trim().length > 0) {
+      out = out.split(secret).join("[REDACTED]");
+    }
+  }
+  out = out.replace(/https?:\/\/\S+/gi, "[REDACTED_URL]");
+  out = out.replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [REDACTED]");
+  out = out.replace(
+    /\b(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9_-]{8,})\b/g,
+    "[REDACTED]"
+  );
+  out = out.replace(/\bsecrets\.[A-Za-z0-9_]+\b/gi, "[REDACTED]");
+  out = out.replace(
+    /\b(?:[A-Z0-9]+_)*(?:API_KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)S?\b/g,
+    "[REDACTED]"
+  );
+  return out;
+}
+function getNumericStatus(err) {
+  if (typeof err === "object" && err !== null && "status" in err) {
+    const status = err.status;
+    if (typeof status === "number") return status;
+  }
+  return void 0;
+}
+function getNetworkErrorCode(err) {
+  if (typeof err === "object" && err !== null) {
+    if ("code" in err && typeof err.code === "string") {
+      const code = err.code;
+      if (NETWORK_ERROR_CODES.has(code)) return code;
+    }
+    if ("cause" in err) {
+      const cause = err.cause;
+      if (typeof cause === "object" && cause !== null && "code" in cause) {
+        const code = cause.code;
+        if (typeof code === "string" && NETWORK_ERROR_CODES.has(code)) {
+          return code;
+        }
+      }
+    }
+  }
+  if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
+    return err.name;
+  }
+  return void 0;
+}
+function formatSafeFailure(err, secrets = []) {
+  const stage = err instanceof PipelineStageError ? err.stage : void 0;
+  const rootErr = err instanceof PipelineStageError ? err.cause : err;
+  if (rootErr instanceof AIAuthError) {
+    const statusPart = rootErr.statusCode ? ` (HTTP ${rootErr.statusCode})` : "";
+    return {
+      stage,
+      category: "auth",
+      message: `AI provider authentication failed${statusPart}. Verify credentials and access permissions.`
+    };
+  }
+  if (rootErr instanceof AIRateLimitError) {
+    return {
+      stage,
+      category: "rate_limit",
+      message: "AI provider rate limit exceeded (HTTP 429). Retry later."
+    };
+  }
+  if (rootErr instanceof AIResponseFormatError) {
+    return {
+      stage,
+      category: "ai_response_format",
+      message: "AI provider returned an invalid response format after retry."
+    };
+  }
+  if (rootErr instanceof AIProviderError) {
+    if (/timed out/i.test(rootErr.message)) {
+      return {
+        stage,
+        category: "ai_provider",
+        message: "AI provider request timed out."
+      };
+    }
+    if (rootErr.statusCode !== void 0) {
+      return {
+        stage,
+        category: "ai_provider",
+        message: `AI provider request failed (HTTP ${rootErr.statusCode}).`
+      };
+    }
+    return {
+      stage,
+      category: "ai_provider",
+      message: "AI provider request failed."
+    };
+  }
+  const httpStatus = getNumericStatus(rootErr);
+  if (httpStatus !== void 0) {
+    if (httpStatus === 401 || httpStatus === 403) {
+      return {
+        stage,
+        category: "github_auth",
+        message: `GitHub API authorization failed (HTTP ${httpStatus}). Verify workflow token permissions.`
+      };
+    }
+    if (httpStatus === 404) {
+      return {
+        stage,
+        category: "github_api",
+        message: "GitHub API resource not found (HTTP 404)."
+      };
+    }
+    if (httpStatus === 422) {
+      return {
+        stage,
+        category: "github_api",
+        message: "GitHub API rejected the request (HTTP 422)."
+      };
+    }
+    if (httpStatus === 429) {
+      return {
+        stage,
+        category: "github_rate_limit",
+        message: "GitHub API rate limit exceeded (HTTP 429)."
+      };
+    }
+    return {
+      stage,
+      category: "github_api",
+      message: `GitHub API request failed (HTTP ${httpStatus}).`
+    };
+  }
+  if (rootErr instanceof ZodError2 || stage === "config" && rootErr instanceof Error) {
+    const rawMsg = rootErr instanceof Error ? rootErr.message : "Invalid configuration.";
+    return {
+      stage,
+      category: "config",
+      message: sanitizeLogText(rawMsg, secrets).slice(0, 250)
+    };
+  }
+  const netCode = getNetworkErrorCode(rootErr);
+  if (netCode) {
+    return {
+      stage,
+      category: "network",
+      message: `Network error (${netCode}).`
+    };
+  }
+  return {
+    stage,
+    category: "unexpected",
+    message: "Unexpected internal error during execution."
+  };
+}
 
 // prompts/architecture.md
 var architecture_default = "# Architecture Code Review Profile\n\nFocus on structural design, contracts, and long-term maintainability:\n\n- **Module Boundaries & Coupling**: leaky abstractions, circular dependencies, god modules, mixed I/O and domain logic.\n- **Contracts & Error Handling**: inconsistent return shapes, swallowed errors, missing boundary validation, breaking API changes.\n- **Data Consistency & Concurrency**: non-atomic state updates, missing idempotency, race conditions across async steps.\n- **Scalability & Reliability**: unbounded memory growth, missing timeouts/retries/backpressure, resource exhaustion risks.\n- **Maintainability**: excessive nesting, duplicated business rules, unclear ownership of state transitions.\n\nHighlight structural issues that will cause bugs, operational incidents, or high change cost over time.\n";
@@ -83106,6 +83268,11 @@ var SEVERITY_RANK = {
   medium: 2,
   low: 1
 };
+function shouldFailForOpenFindings(findings, failOn) {
+  if (failOn === "none") return false;
+  const threshold = SEVERITY_RANK[failOn];
+  return findings.some((f) => f.status === "open" && SEVERITY_RANK[f.severity] >= threshold);
+}
 function nextFindingNumber(existingFindings) {
   let max = 0;
   for (const f of existingFindings) {
@@ -83228,11 +83395,7 @@ function reconcileFindings(input) {
   }
   const allFindings = [...reconciledList, ...acceptedNew];
   const openFindings = allFindings.filter((f) => f.status === "open");
-  let shouldFailJob = false;
-  if (config2.review.failOn !== "none") {
-    const threshold = SEVERITY_RANK[config2.review.failOn];
-    shouldFailJob = openFindings.some((f) => SEVERITY_RANK[f.severity] >= threshold);
-  }
+  const shouldFailJob = shouldFailForOpenFindings(openFindings, config2.review.failOn);
   return {
     findings: allFindings,
     newInlineFindings,
@@ -83244,15 +83407,40 @@ function reconcileFindings(input) {
 }
 
 // src/review/orchestrator.ts
+async function runStage(stage, fn) {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof PipelineStageError) throw err;
+    throw new PipelineStageError(stage, err);
+  }
+}
 async function runReviewOrchestrator(deps) {
   const { github: github2, aiProvider, inputs, prNumber, dryRun = false } = deps;
   const log = deps.logger ?? {
     info: (msg) => console.log(msg),
     warning: (msg) => console.warn(msg)
   };
-  const prMetadata = await github2.getPullRequest(prNumber);
+  const runStartMs = Date.now();
+  log.info(`[1/7] Fetching PR #${prNumber} metadata...`);
+  const prMetadata = await runStage(
+    "pr-metadata",
+    () => github2.getPullRequest(prNumber)
+  );
   const analyzedHeadSha = prMetadata.headSha;
-  const { config: config2, profileContent } = await loadConfigAndProfile(inputs, github2, prMetadata.baseSha);
+  log.info(
+    `[1/7] Loaded PR #${prNumber} (base: ${prMetadata.baseSha.slice(0, 7)}, head: ${analyzedHeadSha.slice(0, 7)}).`
+  );
+  log.info(
+    `[2/7] Loading review configuration and profile from base commit ${prMetadata.baseSha.slice(0, 7)}...`
+  );
+  const { config: config2, profileContent } = await runStage(
+    "config",
+    () => loadConfigAndProfile(inputs, github2, prMetadata.baseSha)
+  );
+  log.info(
+    `[2/7] Config loaded (profile: ${config2.review.profile}, language: ${config2.language}, fail-on: ${config2.review.failOn}, limits: ${config2.limits.minFiles !== void 0 ? `min=${config2.limits.minFiles}, ` : ""}max=${config2.limits.maxFiles}).`
+  );
   if (!config2.enabled) {
     log.info("Code review is disabled in repository configuration.");
     return {
@@ -83263,7 +83451,11 @@ async function runReviewOrchestrator(deps) {
       shouldFailJob: false
     };
   }
-  const collected = await collectPullRequestDiscussions(github2, prNumber);
+  log.info("[3/7] Collecting PR discussions and previous review state...");
+  const collected = await runStage(
+    "discussions",
+    () => collectPullRequestDiscussions(github2, prNumber)
+  );
   const parsedState = parseReviewState(collected.existingSummaryComment?.body);
   let previousState = parsedState.state;
   if (parsedState.corrupted) {
@@ -83276,122 +83468,185 @@ async function runReviewOrchestrator(deps) {
     }
     previousState = null;
   }
-  const allPrFiles = await github2.listPullRequestFiles(prNumber);
-  let deltaFiles = null;
-  let forceFullReview = false;
-  if (previousState?.lastReviewedHeadSha) {
-    if (previousState.lastReviewedHeadSha === analyzedHeadSha) {
-      deltaFiles = [];
-    } else {
-      const comparison = await github2.compareCommits(
-        previousState.lastReviewedHeadSha,
-        analyzedHeadSha
-      );
-      if (comparison.fallbackToFull) {
-        log.warning(comparison.reason ?? "Falling back to full PR diff.");
-        forceFullReview = true;
+  log.info(
+    `[3/7] Collected ${collected.discussions.length} human discussion(s); previous state: ${previousState ? `found (${previousState.findings.length} finding(s), last SHA ${previousState.lastReviewedHeadSha.slice(0, 7)})` : "none"}.`
+  );
+  log.info("[4/7] Fetching PR files and planning review scope...");
+  const { allPrFiles, plan } = await runStage("planning", async () => {
+    const files = await github2.listPullRequestFiles(prNumber);
+    let deltaFiles = null;
+    let forceFullReview = false;
+    if (previousState?.lastReviewedHeadSha) {
+      if (previousState.lastReviewedHeadSha === analyzedHeadSha) {
+        deltaFiles = [];
       } else {
-        deltaFiles = comparison.files;
+        const comparison = await github2.compareCommits(
+          previousState.lastReviewedHeadSha,
+          analyzedHeadSha
+        );
+        if (comparison.fallbackToFull) {
+          log.warning(comparison.reason ?? "Falling back to full PR diff.");
+          forceFullReview = true;
+        } else {
+          deltaFiles = comparison.files;
+        }
       }
+    } else {
+      forceFullReview = true;
     }
-  } else {
-    forceFullReview = true;
-  }
-  const plan = planIncrementalReview({
-    previousState,
-    currentHeadSha: analyzedHeadSha,
-    allPrFiles,
-    deltaFiles,
-    discussions: collected.discussions,
-    forceFullReview,
-    config: config2
+    const computedPlan = planIncrementalReview({
+      previousState,
+      currentHeadSha: analyzedHeadSha,
+      allPrFiles: files,
+      deltaFiles,
+      discussions: collected.discussions,
+      forceFullReview,
+      config: config2
+    });
+    return { allPrFiles: files, plan: computedPlan };
   });
+  void allPrFiles;
+  log.info(
+    `[4/7] Plan ready (mode: ${plan.isFullReview ? "full" : "incremental"}, reviewable PR files: ${plan.prFilePaths.size}, files to review: ${plan.filesToReview.length}, skipped by budget: ${plan.skippedFiles.length}, findings to revalidate: ${plan.findingsToRevalidate.length}, new discussions: ${plan.newDiscussions.length}).`
+  );
+  const hasReviewStarted = previousState !== null || collected.existingSummaryComment !== null;
+  const minFiles = config2.limits.minFiles;
+  if (!hasReviewStarted && minFiles !== void 0 && plan.prFilePaths.size < minFiles) {
+    const summary2 = `Review skipped: PR has ${plan.prFilePaths.size} reviewable file(s), below configured minFiles (${minFiles}).`;
+    log.info(summary2);
+    return {
+      status: "skipped",
+      findingsCount: 0,
+      openFindingsCount: 0,
+      summary: summary2,
+      shouldFailJob: false
+    };
+  }
   if (!plan.shouldCallAI) {
+    const previousFindings2 = previousState?.findings ?? [];
+    const openCount = previousFindings2.filter((f) => f.status === "open").length;
+    const shouldFailJob = shouldFailForOpenFindings(previousFindings2, config2.review.failOn);
     log.info(
-      "No actionable diff changes, affected findings, or relevant human discussions. Skipping AI call."
+      `No actionable diff changes, affected findings, or relevant human discussions. Skipping AI call (open findings: ${openCount}, shouldFail: ${shouldFailJob}).`
     );
-    const openCount = (previousState?.findings ?? []).filter((f) => f.status === "open").length;
     return {
       status: "skipped_no_changes",
       findingsCount: 0,
       openFindingsCount: openCount,
       summary: "No actionable changes to review.",
-      shouldFailJob: false
+      shouldFailJob
     };
   }
-  const snippetsByFindingId = /* @__PURE__ */ new Map();
-  const fileContentCache = /* @__PURE__ */ new Map();
-  for (const finding of plan.findingsToRevalidate) {
-    if (!fileContentCache.has(finding.file)) {
-      const content = await github2.getFileContentAtRef(finding.file, analyzedHeadSha);
-      fileContentCache.set(finding.file, content);
-    }
-    const fileContent = fileContentCache.get(finding.file);
-    if (fileContent === null || fileContent === void 0) {
-      snippetsByFindingId.set(finding.id, "(File deleted or unavailable at headSha)");
-    } else {
-      snippetsByFindingId.set(
-        finding.id,
-        extractContextSnippet(fileContent, finding.line, config2.limits.contextSnippetLines)
+  const aiResponse = await runStage("ai-inference", async () => {
+    const snippetsByFindingId = /* @__PURE__ */ new Map();
+    const fileContentCache = /* @__PURE__ */ new Map();
+    if (plan.findingsToRevalidate.length > 0) {
+      log.info(
+        `[5/7] Loading context snippets for ${plan.findingsToRevalidate.length} finding(s) under revalidation...`
       );
     }
-  }
-  const { systemPrompt, userPrompt } = buildReviewPrompt({
-    profileContent,
-    config: config2,
-    prMetadata,
-    filesToReview: plan.filesToReview,
-    findingsToRevalidate: plan.findingsToRevalidate,
-    snippetsByFindingId,
-    newDiscussions: plan.newDiscussions
-  });
-  const aiResponse = await aiProvider.generateReview({
-    systemPrompt,
-    userPrompt,
-    model: config2.model,
-    timeoutMs: 12e4
+    for (const finding of plan.findingsToRevalidate) {
+      if (!fileContentCache.has(finding.file)) {
+        const content = await github2.getFileContentAtRef(finding.file, analyzedHeadSha);
+        fileContentCache.set(finding.file, content);
+      }
+      const fileContent = fileContentCache.get(finding.file);
+      if (fileContent === null || fileContent === void 0) {
+        snippetsByFindingId.set(finding.id, "(File deleted or unavailable at headSha)");
+      } else {
+        snippetsByFindingId.set(
+          finding.id,
+          extractContextSnippet(fileContent, finding.line, config2.limits.contextSnippetLines)
+        );
+      }
+    }
+    const { systemPrompt, userPrompt } = buildReviewPrompt({
+      profileContent,
+      config: config2,
+      prMetadata,
+      filesToReview: plan.filesToReview,
+      findingsToRevalidate: plan.findingsToRevalidate,
+      snippetsByFindingId,
+      newDiscussions: plan.newDiscussions
+    });
+    const aiStartMs = Date.now();
+    log.info(
+      `[5/7] Requesting AI review (model: ${config2.model}, files: ${plan.filesToReview.length}, revalidations: ${plan.findingsToRevalidate.length})...`
+    );
+    const response = await aiProvider.generateReview({
+      systemPrompt,
+      userPrompt,
+      model: config2.model,
+      timeoutMs: 12e4
+    });
+    const elapsedSec = ((Date.now() - aiStartMs) / 1e3).toFixed(1);
+    const usageSuffix = response.usage?.totalTokens !== void 0 ? `, tokens: ${response.usage.totalTokens}` : "";
+    log.info(
+      `[5/7] AI review received in ${elapsedSec}s (new findings: ${response.parsed.newFindings.length}, revalidations: ${response.parsed.revalidations.length}${usageSuffix}).`
+    );
+    return response;
   });
   const previousFindings = previousState?.findings ?? [];
   const revalidatedIds = new Set(plan.findingsToRevalidate.map((f) => f.id));
-  const reconciled = reconcileFindings({
-    previousFindings,
-    aiPayload: aiResponse.parsed,
-    validInlineLinesByFile: plan.validInlineLinesByFile,
-    prFilePaths: plan.prFilePaths,
-    revalidatedIds,
-    currentHeadSha: analyzedHeadSha,
-    config: config2
-  });
-  if (!dryRun) {
-    const latestPr = await github2.getPullRequest(prNumber);
-    if (latestPr.headSha !== analyzedHeadSha) {
-      log.warning(
-        `PR head moved during review (${analyzedHeadSha.slice(0, 7)} -> ${latestPr.headSha.slice(0, 7)}); aborting publish to avoid stale state.`
-      );
-      return {
-        status: "aborted_stale_head",
-        findingsCount: 0,
-        openFindingsCount: previousFindings.filter((f) => f.status === "open").length,
-        summary: "PR head moved during review; publish aborted.",
-        shouldFailJob: false
-      };
-    }
+  let reconciled;
+  try {
+    reconciled = reconcileFindings({
+      previousFindings,
+      aiPayload: aiResponse.parsed,
+      validInlineLinesByFile: plan.validInlineLinesByFile,
+      prFilePaths: plan.prFilePaths,
+      revalidatedIds,
+      currentHeadSha: analyzedHeadSha,
+      config: config2
+    });
+  } catch (err) {
+    throw new PipelineStageError("reconcile", err);
   }
-  const published = await publishReview(
-    {
-      github: github2,
-      prNumber,
-      headSha: analyzedHeadSha,
-      reconciled,
-      existingSummaryCommentId: collected.existingSummaryComment?.id ?? null,
-      skippedFiles: plan.skippedFiles,
-      language: config2.language,
-      summaryText: aiResponse.parsed.summary,
-      processedDiscussions: plan.allDiscussionsProcessed,
-      commentInline: config2.review.commentInline,
-      onWarning: log.warning
-    },
-    dryRun
+  log.info(
+    `[6/7] Reconciled findings (new: ${reconciled.newFindingsCount}, inline: ${reconciled.newInlineFindings.length}, summary-only: ${reconciled.newSummaryOnlyFindings.length}, open: ${reconciled.openFindingsCount}, fail-on: ${config2.review.failOn}, shouldFail: ${reconciled.shouldFailJob}).`
+  );
+  log.info("[7/7] Verifying PR head and publishing review...");
+  const publishedOrAborted = await runStage("publish", async () => {
+    if (!dryRun) {
+      const latestPr = await github2.getPullRequest(prNumber);
+      if (latestPr.headSha !== analyzedHeadSha) {
+        log.warning(
+          `PR head moved during review (${analyzedHeadSha.slice(0, 7)} -> ${latestPr.headSha.slice(0, 7)}); aborting publish to avoid stale state.`
+        );
+        return { aborted: true };
+      }
+    }
+    const published2 = await publishReview(
+      {
+        github: github2,
+        prNumber,
+        headSha: analyzedHeadSha,
+        reconciled,
+        existingSummaryCommentId: collected.existingSummaryComment?.id ?? null,
+        skippedFiles: plan.skippedFiles,
+        language: config2.language,
+        summaryText: aiResponse.parsed.summary,
+        processedDiscussions: plan.allDiscussionsProcessed,
+        commentInline: config2.review.commentInline,
+        onWarning: log.warning
+      },
+      dryRun
+    );
+    return { aborted: false, published: published2 };
+  });
+  if (publishedOrAborted.aborted) {
+    return {
+      status: "aborted_stale_head",
+      findingsCount: 0,
+      openFindingsCount: previousFindings.filter((f) => f.status === "open").length,
+      summary: "PR head moved during review; publish aborted.",
+      shouldFailJob: false
+    };
+  }
+  const { published } = publishedOrAborted;
+  const totalSec = ((Date.now() - runStartMs) / 1e3).toFixed(1);
+  log.info(
+    `[7/7] Review published successfully in ${totalSec}s (inline comments: ${published.renderedInlineComments.length}, summary: ${collected.existingSummaryComment ? "updated" : "created"}).`
   );
   return {
     status: "completed",
@@ -83429,15 +83684,18 @@ async function run() {
   if (!apiKey) {
     if (isFork) {
       core.warning(
-        "OPENCODE_API_KEY is not available for this fork pull request. Skipping AI review cleanly."
+        "[stage:init] AI provider credentials are not available for this fork pull request. Skipping AI review cleanly."
       );
-      setActionOutputs("skipped", 0, 0, "Skipped on fork PR without OPENCODE_API_KEY.");
+      setActionOutputs("skipped", 0, 0, "Skipped on fork PR without AI provider credentials.");
       return;
     }
-    core.setFailed(
-      "OPENCODE_API_KEY environment variable is missing. Configure secrets.OPENCODE_API_KEY in your workflow."
+    core.error(
+      "[stage:init] AI review cannot start: required AI provider credentials are missing."
     );
-    setActionOutputs("failed", 0, 0, "Missing OPENCODE_API_KEY.");
+    setActionOutputs("failed", 0, 0, "[stage:init] Required AI provider credentials are missing.");
+    core.setFailed(
+      "AI Code Review failed: [stage:init] Required AI provider credentials are missing."
+    );
     return;
   }
   const inputs = {
@@ -83453,52 +83711,77 @@ async function run() {
     maxFindings: core.getInput("max-findings", { required: false }) || void 0
   };
   if (!inputs.githubToken) {
-    core.setFailed("github-token is required to interact with GitHub APIs.");
-    setActionOutputs("failed", 0, 0, "Missing github-token.");
+    core.error("[stage:init] AI review cannot start: GitHub authentication token is missing.");
+    setActionOutputs("failed", 0, 0, "[stage:init] GitHub authentication token is missing.");
+    core.setFailed("AI Code Review failed: [stage:init] GitHub authentication token is missing.");
     return;
   }
-  const apiProtocol = parseOpenCodeApiProtocol(inputs.opencodeApiProtocol);
-  const ghClient = new OctokitGitHubClient(
-    inputs.githubToken,
-    context2.repo.owner,
-    context2.repo.repo
-  );
-  const aiProvider = new OpenCodeProvider({
-    apiKey,
-    baseUrl: inputs.opencodeBaseUrl,
-    apiProtocol
-  });
-  const result = await runReviewOrchestrator({
-    github: ghClient,
-    aiProvider,
-    inputs,
-    prNumber: prPayload.number,
-    logger: {
-      info: (msg) => core.info(msg),
-      warning: (msg) => core.warning(msg)
+  core.setSecret(inputs.githubToken);
+  const logger = {
+    info: (msg) => core.info(msg),
+    warning: (msg) => core.warning(msg)
+  };
+  try {
+    let apiProtocol;
+    try {
+      apiProtocol = parseOpenCodeApiProtocol(inputs.opencodeApiProtocol);
+    } catch (err) {
+      throw new PipelineStageError("config", err);
     }
-  });
-  setActionOutputs(result.status, result.findingsCount, result.openFindingsCount, result.summary);
-  await core.summary.addHeading("OpenCode AI Code Review", 2).addTable([
-    [
-      { data: "Status", header: true },
-      { data: "New Findings", header: true },
-      { data: "Open Findings", header: true }
-    ],
-    [result.status, String(result.findingsCount), String(result.openFindingsCount)]
-  ]).addRaw(`
+    core.info(
+      `Starting AI Code Review for PR #${prPayload.number} (model: ${inputs.model.trim()}, protocol: ${apiProtocol}).`
+    );
+    const ghClient = new OctokitGitHubClient(
+      inputs.githubToken,
+      context2.repo.owner,
+      context2.repo.repo
+    );
+    const aiProvider = new OpenCodeProvider({
+      apiKey,
+      baseUrl: inputs.opencodeBaseUrl,
+      apiProtocol,
+      logger
+    });
+    const result = await runReviewOrchestrator({
+      github: ghClient,
+      aiProvider,
+      inputs,
+      prNumber: prPayload.number,
+      logger
+    });
+    setActionOutputs(result.status, result.findingsCount, result.openFindingsCount, result.summary);
+    await core.summary.addHeading("OpenCode AI Code Review", 2).addTable([
+      [
+        { data: "Status", header: true },
+        { data: "New Findings", header: true },
+        { data: "Open Findings", header: true }
+      ],
+      [result.status, String(result.findingsCount), String(result.openFindingsCount)]
+    ]).addRaw(`
 
 ${result.summary}
 `).write();
-  if (result.shouldFailJob) {
-    core.setFailed(
-      `OpenCode AI Code Review failed: ${result.openFindingsCount} active open finding(s) met or exceeded fail-on threshold.`
-    );
+    if (result.shouldFailJob) {
+      core.setFailed(
+        `OpenCode AI Code Review failed: ${result.openFindingsCount} active open finding(s) met or exceeded fail-on threshold.`
+      );
+    }
+  } catch (err) {
+    const safe = formatSafeFailure(err, [apiKey, inputs.githubToken]);
+    const stageTag = safe.stage ? `[stage:${safe.stage}] ` : "";
+    const fullMsg = `${stageTag}${safe.message} (category: ${safe.category})`;
+    core.error(fullMsg);
+    setActionOutputs("failed", 0, 0, `${stageTag}${safe.message}`);
+    core.setFailed(`AI Code Review failed: ${fullMsg}`);
   }
 }
 run().catch((err) => {
-  const message = err instanceof Error ? err.message : String(err);
-  core.setFailed(`OpenCode AI Code Review failed: ${message}`);
+  const safe = formatSafeFailure(err);
+  const stageTag = safe.stage ? `[stage:${safe.stage}] ` : "";
+  const fullMsg = `${stageTag}${safe.message} (category: ${safe.category})`;
+  core.error(fullMsg);
+  setActionOutputs("failed", 0, 0, `${stageTag}${safe.message}`);
+  core.setFailed(`AI Code Review failed: ${fullMsg}`);
 });
 /*! Bundled license information:
 
