@@ -114,6 +114,10 @@ Precedence order (highest to lowest): **workflow inputs** > **`.code-review/conf
 
 Create `.code-review/profiles/<name>.md` on your base branch and set `review-profile: <name>`. Built-in profiles are `default`, `security`, and `architecture`.
 
+### Optional Minimum File Threshold (`limits.minFiles`)
+
+You can optionally set `limits.minFiles` (integer `1..200`, `<= limits.maxFiles`) in `.code-review/config.json`. When configured, a new PR only starts AI review if it has at least `minFiles` reviewable files (after applying `exclude` globs and ignoring `removed` files); otherwise the Action exits cleanly with `review-status=skipped`. Once a PR has already started review, subsequent incremental runs continue normally regardless of `minFiles`.
+
 ## Fork PR Security & Repository Visibility
 
 - **Fork PRs**: GitHub does not expose repository secrets to `pull_request` workflows from forks. When `OPENCODE_API_KEY` is missing on a fork PR, the Action logs a warning and exits `0` with `review-status=skipped`. On internal PRs, missing `OPENCODE_API_KEY` fails the job.

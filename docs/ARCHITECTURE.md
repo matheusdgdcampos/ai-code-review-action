@@ -107,8 +107,10 @@ sequenceDiagram
 
     Orch->>GH: Step 4: listPullRequestFiles() & compareCommits(lastSha, headSha)
     Orch->>L1: planIncrementalReview(state, files, delta, discussions, config)
-    alt !plan.shouldCallAI
-        Orch-->>Entry: status=skipped_no_changes (Zero LLM cost)
+    alt !hasReviewStarted && limits.minFiles && prFilePaths.size < minFiles
+        Orch-->>Entry: status=skipped (Below minFiles threshold, Zero LLM cost)
+    else !plan.shouldCallAI
+        Orch-->>Entry: status=skipped_no_changes (Zero LLM cost; evaluates fail-on against open findings)
     end
 
     loop For each finding in findingsToRevalidate
@@ -173,10 +175,11 @@ stateDiagram-v2
 
 ## 6. Security Architecture & Trust Boundaries
 
-| Boundary                        | Enforcement Mechanism                                                                                                                                                                     |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Secret Isolation**            | `OPENCODE_API_KEY` is read strictly from `process.env`, masked via `core.setSecret()`, never accepted in `action.yml` inputs, and redacted from provider error strings.                   |
-| **Trusted Config Source**       | `.code-review/config.json` and custom `.code-review/profiles/*.md` are fetched exclusively at `prMetadata.baseSha` to prevent PR authors from altering review rules or injecting prompts. |
-| **Prompt Injection Mitigation** | PR titles, descriptions, diffs, code snippets, and human discussions are wrapped in explicit XML tags as untrusted data (`src/review/prompt.ts`).                                         |
-| **Race Condition Protection**   | Before any GitHub write call, the **Stale HEAD Guard** re-fetches `head.sha`; if new commits arrived mid-run, publishing aborts cleanly (`aborted_stale_head`).                           |
-| **Fork PR Safety**              | Fork PRs without `OPENCODE_API_KEY` exit cleanly (`0`) with `review-status=skipped` instead of failing CI.                                                                                |
+| Boundary                        | Enforcement Mechanism                                                                                                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Secret Isolation**            | `OPENCODE_API_KEY` is read strictly from `process.env`, masked via `core.setSecret()`, never accepted in `action.yml` inputs, and redacted from provider error strings.                           |
+| **Trusted Config Source**       | `.code-review/config.json` and custom `.code-review/profiles/*.md` are fetched exclusively at `prMetadata.baseSha` to prevent PR authors from altering review rules or injecting prompts.         |
+| **Prompt Injection Mitigation** | PR titles, descriptions, diffs, code snippets, and human discussions are wrapped in explicit XML tags as untrusted data (`src/review/prompt.ts`).                                                 |
+| **Race Condition Protection**   | Before any GitHub write call, the **Stale HEAD Guard** re-fetches `head.sha`; if new commits arrived mid-run, publishing aborts cleanly (`aborted_stale_head`).                                   |
+| **Fork PR Safety**              | Fork PRs without `OPENCODE_API_KEY` exit cleanly (`0`) with `review-status=skipped` instead of failing CI.                                                                                        |
+| **Safe CI Failure Diagnostics** | Pipeline failures are tagged by stage (`src/logging/safe-error.ts`) and strictly sanitized: env var names, credentials, raw upstream HTTP bodies, custom URLs, and stack traces are never logged. |
