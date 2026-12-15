@@ -250,6 +250,8 @@ describe('OpenCodeProvider', () => {
     } catch (err) {
       expect(err).toBeInstanceOf(AIRateLimitError);
       expect((err as Error).message).not.toContain(secret);
+      expect((err as Error).message).not.toContain('rate limited');
+      expect((err as Error).message).not.toContain('OPENCODE_API_KEY');
     }
   });
 
@@ -275,6 +277,8 @@ describe('OpenCodeProvider', () => {
     } catch (err) {
       expect(err).toBeInstanceOf(AIAuthError);
       expect((err as Error).message).not.toContain(secret);
+      expect((err as Error).message).not.toContain('Invalid key');
+      expect((err as Error).message).not.toContain('OPENCODE_API_KEY');
     }
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -285,9 +289,11 @@ describe('OpenCodeProvider', () => {
       .mockResolvedValueOnce(mockOpenAIResponse('not valid json'))
       .mockResolvedValueOnce(mockOpenAIResponse(JSON.stringify(okPayload)));
 
+    const logger = { info: vi.fn(), warning: vi.fn() };
     const provider = new OpenCodeProvider({
       apiKey: 'sk-secret',
       fetch: fetchMock,
+      logger,
     });
     const res = await provider.generateReview({
       systemPrompt: 'sys',
@@ -295,6 +301,8 @@ describe('OpenCodeProvider', () => {
       model: 'kimi-k2.5',
       timeoutMs: 5000,
     });
+
+    expect(logger.warning).toHaveBeenCalledTimes(1);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const session1 = new Headers(fetchMock.mock.calls[0]![1]?.headers).get('x-opencode-session');
@@ -366,5 +374,14 @@ describe('OpenCodeProvider', () => {
         timeoutMs: 5000,
       }),
     ).rejects.toThrowError(AIProviderError);
+  });
+
+  it('throws AIAuthError without exposing env var name when apiKey is empty', () => {
+    expect(() => new OpenCodeProvider({ apiKey: '   ' })).toThrowError(AIAuthError);
+    try {
+      new OpenCodeProvider({ apiKey: '' });
+    } catch (err) {
+      expect((err as Error).message).not.toContain('OPENCODE_API_KEY');
+    }
   });
 });

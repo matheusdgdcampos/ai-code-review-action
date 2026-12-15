@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeFindingFingerprint } from '../../src/review/fingerprint.js';
-import { reconcileFindings } from '../../src/review/reconciler.js';
+import { reconcileFindings, shouldFailForOpenFindings } from '../../src/review/reconciler.js';
 import {
   DEFAULT_CATEGORIES,
   DEFAULT_EXCLUDES,
@@ -127,5 +127,19 @@ describe('reconciler', () => {
     expect(result.findings.find((f) => f.id === 'finding-002')?.status).toBe('fixed');
     expect(result.openFindingsCount).toBe(3); // finding-001 (open), finding-003 (critical), finding-004 (low)
     expect(result.shouldFailJob).toBe(true);
+  });
+
+  it('evaluates shouldFailForOpenFindings across failOn levels and non-open statuses', () => {
+    expect(shouldFailForOpenFindings([{ status: 'open', severity: 'critical' }], 'none')).toBe(
+      false,
+    );
+
+    expect(shouldFailForOpenFindings([{ status: 'open', severity: 'high' }], 'high')).toBe(true);
+    expect(shouldFailForOpenFindings([{ status: 'open', severity: 'medium' }], 'high')).toBe(false);
+    expect(shouldFailForOpenFindings([{ status: 'open', severity: 'low' }], 'low')).toBe(true);
+
+    for (const status of ['fixed', 'dismissed', 'stale', 'needs_review'] as const) {
+      expect(shouldFailForOpenFindings([{ status, severity: 'critical' }], 'low')).toBe(false);
+    }
   });
 });

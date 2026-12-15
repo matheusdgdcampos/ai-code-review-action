@@ -115,4 +115,52 @@ describe('config loader', () => {
       ),
     ).rejects.toThrow(/Invalid opencode-api-protocol/);
   });
+
+  it('validates optional limits.minFiles and enforces minFiles <= maxFiles', async () => {
+    const mockConfig = (limits: Record<string, unknown>) =>
+      vi.fn().mockImplementation(async (path: string) => {
+        if (path === '.code-review/config.json') {
+          return JSON.stringify({ limits });
+        }
+        return null;
+      });
+
+    const omitted = await loadConfigAndProfile(
+      baseInputs,
+      { getFileContentAtRef: mockConfig({}) },
+      'base-sha-1',
+    );
+    expect(omitted.config.limits.minFiles).toBeUndefined();
+
+    const valid = await loadConfigAndProfile(
+      baseInputs,
+      { getFileContentAtRef: mockConfig({ minFiles: 5, maxFiles: 10 }) },
+      'base-sha-1',
+    );
+    expect(valid.config.limits.minFiles).toBe(5);
+
+    const equal = await loadConfigAndProfile(
+      baseInputs,
+      { getFileContentAtRef: mockConfig({ minFiles: 10, maxFiles: 10 }) },
+      'base-sha-1',
+    );
+    expect(equal.config.limits.minFiles).toBe(10);
+
+    for (const badLimits of [
+      { minFiles: 0 },
+      { minFiles: -1 },
+      { minFiles: 1.5 },
+      { minFiles: 201 },
+      { minFiles: 11, maxFiles: 10 },
+      { minFiles: 50 }, // exceeds default maxFiles (40)
+    ]) {
+      await expect(
+        loadConfigAndProfile(
+          baseInputs,
+          { getFileContentAtRef: mockConfig(badLimits) },
+          'base-sha-1',
+        ),
+      ).rejects.toThrow(/Invalid schema/);
+    }
+  });
 });
