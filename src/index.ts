@@ -2,6 +2,7 @@ import * as core from '@actions/core';
 import * as github from '@actions/github';
 import { OpenCodeProvider } from './ai/opencode-provider.js';
 import { OctokitGitHubClient } from './github/client.js';
+import { formatSafeFailure, PipelineStageError } from './logging/safe-error.js';
 import { runReviewOrchestrator } from './review/orchestrator.js';
 import { parseOpenCodeApiProtocol, type ActionInputs, type ReviewStatus } from './types.js';
 
@@ -46,15 +47,18 @@ async function run(): Promise<void> {
   if (!apiKey) {
     if (isFork) {
       core.warning(
-        'OPENCODE_API_KEY is not available for this fork pull request. Skipping AI review cleanly.',
+        '[stage:init] AI provider credentials are not available for this fork pull request. Skipping AI review cleanly.',
       );
-      setActionOutputs('skipped', 0, 0, 'Skipped on fork PR without OPENCODE_API_KEY.');
+      setActionOutputs('skipped', 0, 0, 'Skipped on fork PR without AI provider credentials.');
       return;
     }
-    core.setFailed(
-      'OPENCODE_API_KEY environment variable is missing. Configure secrets.OPENCODE_API_KEY in your workflow.',
+    core.error(
+      '[stage:init] AI review cannot start: required AI provider credentials are missing.',
     );
-    setActionOutputs('failed', 0, 0, 'Missing OPENCODE_API_KEY.');
+    setActionOutputs('failed', 0, 0, '[stage:init] Required AI provider credentials are missing.');
+    core.setFailed(
+      'AI Code Review failed: [stage:init] Required AI provider credentials are missing.',
+    );
     return;
   }
 
@@ -73,58 +77,86 @@ async function run(): Promise<void> {
   };
 
   if (!inputs.githubToken) {
-    core.setFailed('github-token is required to interact with GitHub APIs.');
-    setActionOutputs('failed', 0, 0, 'Missing github-token.');
+    core.error('[stage:init] AI review cannot start: GitHub authentication token is missing.');
+    setActionOutputs('failed', 0, 0, '[stage:init] GitHub authentication token is missing.');
+    core.setFailed('AI Code Review failed: [stage:init] GitHub authentication token is missing.');
     return;
   }
 
-  const apiProtocol = parseOpenCodeApiProtocol(inputs.opencodeApiProtocol);
+  core.setSecret(inputs.githubToken);
 
-  const ghClient = new OctokitGitHubClient(
-    inputs.githubToken,
-    context.repo.owner,
-    context.repo.repo,
-  );
-  const aiProvider = new OpenCodeProvider({
-    apiKey,
-    baseUrl: inputs.opencodeBaseUrl,
-    apiProtocol,
-  });
+  const logger = {
+    info: (msg: string) => core.info(msg),
+    warning: (msg: string) => core.warning(msg),
+  };
 
-  const result = await runReviewOrchestrator({
-    github: ghClient,
-    aiProvider,
-    inputs,
-    prNumber: prPayload.number,
-    logger: {
-      info: (msg) => core.info(msg),
-      warning: (msg) => core.warning(msg),
-    },
-  });
+  try {
+    let apiProtocol;
+    try {
+      apiProtocol = parseOpenCodeApiProtocol(inputs.opencodeApiProtocol);
+    } catch (err) {
+      throw new PipelineStageError('config', err);
+    }
 
-  setActionOutputs(result.status, result.findingsCount, result.openFindingsCount, result.summary);
-
-  await core.summary
-    .addHeading('OpenCode AI Code Review', 2)
-    .addTable([
-      [
-        { data: 'Status', header: true },
-        { data: 'New Findings', header: true },
-        { data: 'Open Findings', header: true },
-      ],
-      [result.status, String(result.findingsCount), String(result.openFindingsCount)],
-    ])
-    .addRaw(`\n\n${result.summary}\n`)
-    .write();
-
-  if (result.shouldFailJob) {
-    core.setFailed(
-      `OpenCode AI Code Review failed: ${result.openFindingsCount} active open finding(s) met or exceeded fail-on threshold.`,
+    core.info(
+      `Starting AI Code Review for PR #${prPayload.number} (model: ${inputs.model.trim()}, protocol: ${apiProtocol}).`,
     );
+
+    const ghClient = new OctokitGitHubClient(
+      inputs.githubToken,
+      context.repo.owner,
+      context.repo.repo,
+    );
+    const aiProvider = new OpenCodeProvider({
+      apiKey,
+      baseUrl: inputs.opencodeBaseUrl,
+      apiProtocol,
+      logger,
+    });
+
+    const result = await runReviewOrchestrator({
+      github: ghClient,
+      aiProvider,
+      inputs,
+      prNumber: prPayload.number,
+      logger,
+    });
+
+    setActionOutputs(result.status, result.findingsCount, result.openFindingsCount, result.summary);
+
+    await core.summary
+      .addHeading('OpenCode AI Code Review', 2)
+      .addTable([
+        [
+          { data: 'Status', header: true },
+          { data: 'New Findings', header: true },
+          { data: 'Open Findings', header: true },
+        ],
+        [result.status, String(result.findingsCount), String(result.openFindingsCount)],
+      ])
+      .addRaw(`\n\n${result.summary}\n`)
+      .write();
+
+    if (result.shouldFailJob) {
+      core.setFailed(
+        `OpenCode AI Code Review failed: ${result.openFindingsCount} active open finding(s) met or exceeded fail-on threshold.`,
+      );
+    }
+  } catch (err: unknown) {
+    const safe = formatSafeFailure(err, [apiKey, inputs.githubToken]);
+    const stageTag = safe.stage ? `[stage:${safe.stage}] ` : '';
+    const fullMsg = `${stageTag}${safe.message} (category: ${safe.category})`;
+    core.error(fullMsg);
+    setActionOutputs('failed', 0, 0, `${stageTag}${safe.message}`);
+    core.setFailed(`AI Code Review failed: ${fullMsg}`);
   }
 }
 
 run().catch((err: unknown) => {
-  const message = err instanceof Error ? err.message : String(err);
-  core.setFailed(`OpenCode AI Code Review failed: ${message}`);
+  const safe = formatSafeFailure(err);
+  const stageTag = safe.stage ? `[stage:${safe.stage}] ` : '';
+  const fullMsg = `${stageTag}${safe.message} (category: ${safe.category})`;
+  core.error(fullMsg);
+  setActionOutputs('failed', 0, 0, `${stageTag}${safe.message}`);
+  core.setFailed(`AI Code Review failed: ${fullMsg}`);
 });

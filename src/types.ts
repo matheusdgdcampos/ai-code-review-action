@@ -61,11 +61,16 @@ export const RepoConfigSchema = z.object({
     .default({}),
   limits: z
     .object({
+      minFiles: z.number().int().min(1).max(200).optional(),
       maxFiles: z.number().int().min(1).max(200).default(40),
       maxDiffChars: z.number().int().min(1000).max(500000).default(80000),
       contextSnippetLines: z.number().int().min(5).max(100).default(20),
     })
-    .default({}),
+    .default({})
+    .refine((limits) => limits.minFiles === undefined || limits.minFiles <= limits.maxFiles, {
+      message: 'minFiles must be less than or equal to maxFiles',
+      path: ['minFiles'],
+    }),
   exclude: z.array(z.string()).default(DEFAULT_EXCLUDES),
 });
 

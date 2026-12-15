@@ -1,5 +1,6 @@
 import type {
   AIReviewPayload,
+  FailOn,
   PersistedFinding,
   ReconciledFinding,
   ReconciliationResult,
@@ -14,6 +15,15 @@ const SEVERITY_RANK: Record<Severity, number> = {
   medium: 2,
   low: 1,
 };
+
+export function shouldFailForOpenFindings(
+  findings: Pick<PersistedFinding, 'status' | 'severity'>[],
+  failOn: FailOn,
+): boolean {
+  if (failOn === 'none') return false;
+  const threshold = SEVERITY_RANK[failOn];
+  return findings.some((f) => f.status === 'open' && SEVERITY_RANK[f.severity] >= threshold);
+}
 
 export interface ReconcileInput {
   previousFindings: PersistedFinding[];
@@ -176,11 +186,7 @@ export function reconcileFindings(input: ReconcileInput): ReconciliationResult {
   const allFindings = [...reconciledList, ...acceptedNew];
   const openFindings = allFindings.filter((f) => f.status === 'open');
 
-  let shouldFailJob = false;
-  if (config.review.failOn !== 'none') {
-    const threshold = SEVERITY_RANK[config.review.failOn];
-    shouldFailJob = openFindings.some((f) => SEVERITY_RANK[f.severity] >= threshold);
-  }
+  const shouldFailJob = shouldFailForOpenFindings(openFindings, config.review.failOn);
 
   return {
     findings: allFindings,
